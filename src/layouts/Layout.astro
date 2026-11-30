@@ -93,6 +93,7 @@ const siteJsonLd = {
   {description && <meta name="twitter:description" content={description} />}
   <meta name="twitter:image" content={ogImage} />
 
+  <meta name="bv-track" content={import.meta.env.PUBLIC_TRACK_ENDPOINT || ''} />
   <link rel="alternate" type="application/rss+xml" title="Bindvor Writing" href={`${site}/rss.xml`} />
   {alternates && Object.entries(alternates).map(([l, href]) => (
     <link rel="alternate" hreflang={l} href={href.startsWith('http') ? href : site + href} />
@@ -112,5 +113,84 @@ const siteJsonLd = {
     </div>
   </main>
   <Footer />
+
+  {/* 回流埋点
+      设计约束：
+      1. 端点由 meta[name=bv-track] 承载（构建时注入 PUBLIC_TRACK_ENDPOINT），
+         为空则整段不执行 —— 本地开发不产生脏数据
+      2. 不发 cookie，会话标识存 sessionStorage（关页面即失效），与隐私页"不设追踪 cookie"一致
+      3. 尊重 Do Not Track
+      4. 用 sendBeacon，页面卸载也不丢；失败静默，绝不影响阅读 */}
+  <script is:inline>
+    (function () {
+      var el = document.querySelector('meta[name="bv-track"]');
+      var endpoint = el ? el.getAttribute('content') : '';
+      if (!endpoint) return;
+      if (navigator.doNotTrack === '1' || window.doNotTrack === '1') return;
+
+      var sid = '';
+      try {
+        sid = sessionStorage.getItem('bv_sid') || '';
+        if (!sid) {
+          sid = Math.random().toString(36).slice(2) + Date.now().toString(36);
+          sessionStorage.setItem('bv_sid', sid);
+        }
+      } catch (e) { /* 无痕模式忽略 */ }
+
+      // slug：/blog/xxx/ 取 xxx；其他路径压成名字；首页记 home
+      function slugOf(pn) {
+        var m = pn.match(/^\/blog\/([^\/]+)/);
+        if (m) return m[1];
+        var p = pn.replace(/^\/|\/$/g, '');
+        return p || 'home';
+      }
+
+      // channel：按来源主机归类，供漏斗分渠道统计
+      function channelOf(ref) {
+        if (!ref) return 'direct';
+        var h;
+        try { h = new URL(ref).hostname.replace(/^www\./, ''); } catch (e) { return 'other'; }
+        if (location.hostname === h) return 'internal';
+        if (h.indexOf('perplexity') >= 0) return 'perplexity';
+        if (h.indexOf('chatgpt') >= 0 || h.indexOf('openai') >= 0) return 'chatgpt';
+        if (h.indexOf('gemini') >= 0 || h.indexOf('google') === 0) return 'google';
+        if (h.indexOf('bing') >= 0 || h.indexOf('msn') >= 0) return 'bing';
+        if (h.indexOf('reddit') >= 0) return 'reddit';
+        if (h.indexOf('youtube') >= 0 || h.indexOf('youtu.be') >= 0) return 'youtube';
+        if (h.indexOf('linkedin') >= 0) return 'linkedin';
+        return h.slice(0, 32);
+      }
+
+      var q = new URLSearchParams(location.search);
+      var utm = [];
+      ['utm_source', 'utm_medium', 'utm_campaign', 'c'].forEach(function (k) {
+        if (q.get(k)) utm.push(k + '=' + q.get(k));
+      });
+
+      var payload = JSON.stringify({
+        type: 'pageview',
+        slug: slugOf(location.pathname),
+        channel: channelOf(document.referrer),
+        session_id: sid,
+        referrer: document.referrer || '',
+        utm: utm.join('&').slice(0, 200)
+      });
+
+      try {
+        var ok = navigator.sendBeacon && navigator.sendBeacon(
+          endpoint, new Blob([payload], { type: 'application/json' })
+        );
+        if (!ok && window.fetch) {
+          fetch(endpoint, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: payload,
+            keepalive: true,
+            mode: 'cors'
+          }).catch(function () {});
+        }
+      } catch (e) { /* 静默 */ }
+    })();
+  </script>
 </body>
 </html>
