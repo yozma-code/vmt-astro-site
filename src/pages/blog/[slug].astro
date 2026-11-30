@@ -20,7 +20,7 @@ const { data, content } = matter(fs.readFileSync(file, 'utf-8'));
 
 // Markdown 正文开头的 `# 标题` 要去掉：Layout 已经用 data.title 渲染了 h1，
 // 不剥掉就会出现两个 h1，既是视觉重复，也让搜索引擎拿到两个页面主标题。
-const body = content.replace(/^#\s+.*(\r?\n)+/, '');
+const body = content.replace(/^\s*#\s+.*(\r?\n)+/, '');
 
 const html = marked.parse(body);
 const site = (import.meta.env.SITE || 'https://bindvor.com').replace(/\/$/, '');
