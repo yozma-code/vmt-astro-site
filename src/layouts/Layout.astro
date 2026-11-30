@@ -176,17 +176,22 @@ const siteJsonLd = {
         utm: utm.join('&').slice(0, 200)
       });
 
+      // 用 fetch 而不是 sendBeacon：
+      // sendBeacon 固定以 credentials=include 发送（会带 cookie），
+      // 服务端因此必须回 Access-Control-Allow-Credentials: true ——
+      // 而本项目后端没开这个头，浏览器会直接拒掉预检。
+      // 我们不发送任何 cookie（credentials: omit），既绕开该限制，
+      // 也与隐私页「不设追踪 cookie」的承诺一致。
+      // keepalive 保证页面卸载时请求仍在途。
       try {
-        var ok = navigator.sendBeacon && navigator.sendBeacon(
-          endpoint, new Blob([payload], { type: 'application/json' })
-        );
-        if (!ok && window.fetch) {
+        if (window.fetch) {
           fetch(endpoint, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: payload,
             keepalive: true,
-            mode: 'cors'
+            mode: 'cors',
+            credentials: 'omit'
           }).catch(function () {});
         }
       } catch (e) { /* 静默 */ }
