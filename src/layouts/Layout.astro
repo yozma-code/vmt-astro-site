@@ -1,31 +1,116 @@
 ---
+// 生产级 SEO / AEO 布局
+//
+// 相对原来的测试壳（只有 charset 和 title）补齐了：
+//   - canonical：每页自指，与 site 配置的绝对域一致（避免主域与子域产生双份内容）
+//   - Open Graph / Twitter Card：社媒与 IM 分享不再是无卡片裸链
+//   - JSON-LD：Organization + WebSite，AI 引擎与知识图谱靠它识别实体
+//   - hreflang：多语种页互指（现在预留，量产多语时填）
+//   - robots meta：草稿可 noindex，避免半成品被索引
+//   - RSS 自动发现
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
 interface Props {
   title: string;
+  description?: string;
+  /** website（默认）| article | product */
+  type?: 'website' | 'article' | 'product';
+  publishedTime?: string;
+  modifiedTime?: string;
+  author?: string;
+  image?: string;
+  /** 页面补充的结构化数据（单个对象或数组） */
+  jsonLd?: Record<string, any> | Record<string, any>[];
+  noindex?: boolean;
+  /** 多语种互指：{ zh: '/zh/blog/x/', en: '/blog/x/' } */
+  alternates?: Record<string, string>;
+  /** 页面语言，默认 en（出海站主语种） */
+  lang?: string;
 }
-const { title } = Astro.props;
+
+const {
+  title,
+  description = '',
+  type = 'website',
+  publishedTime,
+  modifiedTime,
+  author,
+  image,
+  jsonLd,
+  noindex = false,
+  alternates,
+  lang = 'en',
+} = Astro.props;
+
+// 站点绝对域：构建期由 astro.config 的 site 注入。
+// 绝不能让 canonical 落成相对路径或 *.pages.dev 子域 —— 那是双份内容与权重分散的根源。
+const site = (import.meta.env.SITE || 'https://bindvor.com').replace(/\/$/, '');
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = site + path;
+const ogImage = image
+  ? (image.startsWith('http') ? image : site + image)
+  : `${site}/og-default.png`;
+
+const orgJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Bindvor',
+  url: site,
+  ...(description ? { description } : {}),
+};
+const siteJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Bindvor',
+  url: site,
+};
 ---
 <!DOCTYPE html>
-<html lang="zh">
+<html lang={lang}>
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
   <title>{title}</title>
+  {description && <meta name="description" content={description} />}
+  <link rel="canonical" href={canonical} />
+  <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
+
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title} />
+  {description && <meta property="og:description" content={description} />}
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta property="og:site_name" content="Bindvor" />
+  {publishedTime && <meta property="article:published_time" content={publishedTime} />}
+  {modifiedTime && <meta property="article:modified_time" content={modifiedTime} />}
+  {author && <meta property="article:author" content={author} />}
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title} />
+  {description && <meta name="twitter:description" content={description} />}
+  <meta name="twitter:image" content={ogImage} />
+
+  <link rel="alternate" type="application/rss+xml" title="Bindvor Writing" href={`${site}/rss.xml`} />
+  {alternates && Object.entries(alternates).map(([l, href]) => (
+    <link rel="alternate" hreflang={l} href={href.startsWith('http') ? href : site + href} />
+  ))}
+
+  <script type="application/ld+json" set:html={JSON.stringify(orgJsonLd)} />
+  <script type="application/ld+json" set:html={JSON.stringify(siteJsonLd)} />
+  {jsonLd && (Array.isArray(jsonLd) ? jsonLd : [jsonLd]).map((obj) => (
+    <script type="application/ld+json" set:html={JSON.stringify(obj)} />
+  ))}
 </head>
-<body style="font-family: sans-serif; max-width: 900px; margin: 0 auto; padding: 20px;">
-  <header style="border-bottom: 2px solid #eee; padding-bottom: 10px; margin-bottom: 20px;">
-    <nav style="display: flex; gap: 20px; font-weight: bold;">
-      <a href="/">首页</a>
-      <a href="/blog">博客列表</a>
-      <a href="/products">产品列表</a>
-    </nav>
-  </header>
-
+<body>
+  <Header />
   <main>
-    <slot />
+    <div class="wrap">
+      <slot />
+    </div>
   </main>
-
-  <footer style="margin-top: 40px; border-top: 2px solid #eee; padding-top: 10px; text-align: center; color: #888;">
-    © 2026 VMT 母版站
-  </footer>
+  <Footer />
 </body>
 </html>

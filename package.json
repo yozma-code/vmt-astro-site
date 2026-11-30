@@ -6,10 +6,12 @@
     "node": ">=22.23.4"
   },
   "scripts": {
-    "dev": "tinacms dev -c \"astro dev --host\"",
-    "build": "astro build",
+    "dev": "astro dev --host",
+    "build": "astro build && node scripts/gen-seo.mjs",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "dev:cms": "ENABLE_TINA=1 tinacms dev -c \"astro dev --host\"",
+    "check": "node scripts/normalize-content.mjs"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.9",

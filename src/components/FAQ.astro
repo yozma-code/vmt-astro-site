@@ -1,0 +1,30 @@
+---
+// FAQ 区块 + FAQPage 结构化数据
+//
+// 为什么单独成组件：AI 引擎大量抓取 Q&A 对。
+// 把问题写成真实买家会问的句子，答案 40–80 字，JSON-LD 同步输出，
+// 这是 GEO 里投入产出比最高的结构化数据。
+interface Item { q: string; a: string }
+interface Props { items: Item[]; title?: string }
+const { items, title = 'Questions' } = Astro.props;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: items.map((i) => ({
+    '@type': 'Question',
+    name: i.q,
+    acceptedAnswer: { '@type': 'Answer', text: i.a },
+  })),
+};
+---
+<section class="faq">
+  <h2>{title}</h2>
+  {items.map((i) => (
+    <details>
+      <summary>{i.q}</summary>
+      <p>{i.a}</p>
+    </details>
+  ))}
+</section>
+<script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+
+# 旧品牌内容归档（VMT 测试稿，不进仓库）
+_archive/

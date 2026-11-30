@@ -1,0 +1,104 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SpecTable from '../components/SpecTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+const specs = [
+  { k: 'Form', v: 'Local application (desktop)' },
+  { k: 'Input', v: 'Your own CAD drawings' },
+  { k: 'Grading', v: 'Runs on your machine — drawings are not uploaded' },
+  { k: 'Corpus', v: '202 tasks across 1,803 drawing stages' },
+  { k: 'Coverage', v: 'Command sequences, layer hygiene, dimension conventions' },
+  { k: 'Output', v: 'Per-stage verdict + a list of what to fix' },
+  { k: 'Network', v: 'None required for grading' },
+];
+
+const faq = [
+  {
+    q: 'Are my drawings uploaded anywhere?',
+    a: 'No. Grading runs locally. The application reads the drawing file on your disk and writes the result on your disk. There is no upload step, and nothing about your geometry leaves the machine.',
+  },
+  {
+    q: 'What does it actually grade?',
+    a: 'The sequence of commands used to reach a result, layer and property hygiene, and dimension conventions. It grades process and convention, not whether your design is good.',
+  },
+  {
+    q: 'Do I need the B12 pad to use Drill?',
+    a: 'No. Drill works with any input device. The pad and the training share the same command data, so practising on the pad transfers directly, but the software runs independently.',
+  },
+  {
+    q: 'Is there a cloud version?',
+    a: 'Not planned. Uploading client drawings to a server is the thing most studios cannot approve, so a cloud version would defeat the point.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Bindvor Drill',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  description: 'Local training software that grades real CAD drawings on your own machine. Drawings are never uploaded.',
+};
+---
+<Layout
+  title="Drill — local CAD training that never uploads your drawings | Bindvor"
+  description="Practise CAD commands on real drawings and get graded entirely on your own machine. No upload, no cloud, no client geometry leaving your computer."
+  type="product"
+  jsonLd={jsonLd}
+>
+  <p class="eyebrow">Bindvor Drill</p>
+  <h1>Training that runs where your drawings already are.</h1>
+  <p class="lede">
+    Point Drill at a drawing you have finished. It replays the process, grades each stage, and tells
+    you what to fix — all on your machine.
+  </p>
+
+  <h2>The constraint that shapes everything</h2>
+  <p class="prose">
+    Every cloud-based CAD training tool asks you to upload a drawing. For a student that is
+    inconvenient. For a studio working on unreleased products it is a non-starter — the geometry
+    is the client's confidential material, and it cannot be sent to a third-party server.
+  </p>
+  <p class="prose">
+    So Drill does not have a cloud mode. Grading is local by architecture, not by setting.
+  </p>
+
+  <h2>What it grades</h2>
+  <div class="grid-2">
+    <div class="card">
+      <h3>Process</h3>
+      <p>
+        Which commands were used, in what order, and whether the sequence follows the conventional
+        path for the task in front of you.
+      </p>
+    </div>
+    <div class="card">
+      <h3>Convention</h3>
+      <p>
+        Layer assignment, property hygiene, dimension style consistency. The things that make a
+        drawing readable by the next person.
+      </p>
+    </div>
+  </div>
+
+  <h2>Specifications</h2>
+  <SpecTable rows={specs} />
+
+  <div class="callout">
+    <p>
+      <strong>What it does not do:</strong> it does not judge design quality, structural
+      correctness, or whether the drawing is buildable. It grades process and convention.
+    </p>
+  </div>
+
+  <FAQ items={faq} />
+
+  <CTA
+    title="Pricing is not announced yet"
+    body="Drill is in a training build. If you want to try it on one of your own drawings, say so and describe the drawing — we are picking a small number of test cases."
+    primary={{ href: '/contact/', label: 'Offer a test drawing' }}
+    secondary={{ href: '/b12/', label: 'See the pad' }}
+  />
+</Layout>

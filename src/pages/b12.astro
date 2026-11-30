@@ -1,0 +1,119 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SpecTable from '../components/SpecTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+const specs = [
+  { k: 'Keys', v: '12 physical, 2 layers (24 commands)' },
+  { k: 'Switches', v: 'MX-compatible, hot-swap' },
+  { k: 'Body', v: '6063 aluminum, hard anodized, graphite grey' },
+  { k: 'Timber option', v: 'Stabilized hardwood top plate, graphite-stained' },
+  { k: 'Construction', v: 'Multi-piece, screwed — openable and repairable' },
+  { k: 'Weight', v: 'A: 780 g ± 40 g · T: 820 g ± 40 g' },
+  { k: 'Connection', v: 'USB-C, wired (wireless in a later SKU)' },
+  { k: 'Firmware', v: 'CAD profiles for AutoCAD, SolidWorks, SketchUp, Revit' },
+  { k: 'Remapping', v: 'VIA protocol supported' },
+  { k: 'Lighting', v: '12-key LED array, 5 semantic layers' },
+  { k: 'Price', v: 'A: $180–200 · T: $240–260' },
+];
+
+const faq = [
+  {
+    q: 'Why only 12 keys?',
+    a: 'The pad is for commands, not typing. Twelve covers the high-frequency set, and the guiding lights remove the need for printed legends. More keys would make it a smaller keyboard instead of a different tool.',
+  },
+  {
+    q: 'Can I remap the keys?',
+    a: 'Yes. The pad ships with four CAD profiles and supports VIA, so key assignments, macros and layers are yours to change. The guiding sequence is fixed — that part is the product.',
+  },
+  {
+    q: 'Do the lights work in daylight?',
+    a: 'The verdict layer encodes results in timing as well as color, so it survives bright rooms. Brightness tops out at 60% by default and can be lowered or switched off entirely.',
+  },
+  {
+    q: 'Aluminum or timber?',
+    a: 'Aluminum is the tool version: cooler, denser, easier to clean. Timber uses a stabilized hardwood plate that does not move with humidity. Both share the same body and firmware.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: 'Bindvor B12',
+  brand: { '@type': 'Brand', name: 'Bindvor' },
+  description: 'A 12-key input pad for CAD work with per-application profiles and a five-layer light language that guides the next command.',
+  category: 'Computer Input Device',
+  material: 'Aluminum, stabilized hardwood',
+  additionalProperty: [
+    { '@type': 'PropertyValue', name: 'Keys', value: '12' },
+    { '@type': 'PropertyValue', name: 'Layers', value: '2' },
+    { '@type': 'PropertyValue', name: 'Connection', value: 'USB-C wired' },
+  ],
+};
+---
+<Layout
+  title="B12 — 12-key CAD pad | Bindvor"
+  description="A 12-key pad for AutoCAD, SolidWorks, SketchUp and Revit. Machined aluminum or stabilized timber, VIA remapping, and a light language that guides the next command."
+  type="product"
+  jsonLd={jsonLd}
+>
+  <p class="eyebrow">B12</p>
+  <h1>Twelve keys, two layers, four applications.</h1>
+  <p class="lede">
+    The commands you actually use, bound to keys that light the next step. Machined body,
+    screwed together, built to be opened and repaired.
+  </p>
+
+  <h2>Specifications</h2>
+  <SpecTable rows={specs} />
+
+  <h2>Two materials, one body</h2>
+  <p class="prose">
+    The body is the same in both versions: 6063 aluminum, machined, hard anodized, with an exposed
+    stainless fastener pattern and a steel plate inside for weight. The difference is the top plate.
+  </p>
+  <div class="grid-2">
+    <div class="card">
+      <h3>B12-A — Aluminum</h3>
+      <p>
+        Graphite grey, bead-blasted and hard anodized. No coating to wear through, no plastic
+        on any surface you touch. The tool version.
+      </p>
+    </div>
+    <div class="card">
+      <h3>B12-T — Timber</h3>
+      <p>
+        A stabilized hardwood plate, stained to the same graphite family. Stabilizing means the
+        wood does not move with humidity, so the seam stays where it was machined.
+      </p>
+    </div>
+  </div>
+
+  <div class="callout">
+    <p>
+      <strong>On "solid":</strong> we mean density and repairability, not just metal. Every unit
+      carries weight on purpose, assembles with screws rather than adhesive, and can be opened
+      without destroying it.
+    </p>
+  </div>
+
+  <h2>How the keys behave</h2>
+  <ol class="steps">
+    <li>You press a key. The command goes to whichever application has focus.</li>
+    <li>If the command needs a second or third key, only the next key lights.</li>
+    <li>In training mode, the pad reports right or wrong in color and rhythm.</li>
+  </ol>
+  <p class="prose">
+    <a href="/blog/light-language-12-key-cad-keypad/">Read the full explanation of the light language →</a>
+  </p>
+
+  <FAQ items={faq} />
+
+  <CTA
+    title="Availability"
+    body="First batch is a validation run. If you want to be told when it ships, send a note — no list, no sequences."
+    primary={{ href: '/contact/', label: 'Ask about availability' }}
+    secondary={{ href: '/drill/', label: 'See the training side' }}
+  />
+</Layout>

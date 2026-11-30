@@ -1,31 +1,79 @@
 ---
 import Layout from '../layouts/Layout.astro';
-import { TinaMarkdown } from 'tinacms/dist/rich-text';
-import { tinaField } from 'tinacms/dist/react';
-import fs from 'fs';
-import path from 'path';
-import matter from 'gray-matter';
+import CTA from '../components/CTA.astro';
 
-let pageData = null;
-const filePath = path.join(process.cwd(), 'content/pages/home.md');
-if (fs.existsSync(filePath)) {
-  const fileContent = fs.readFileSync(filePath, 'utf-8');
-  const { data, content } = matter(fileContent);
-  pageData = { ...data, body: content };
-}
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'Bindvor',
+  url: 'https://bindvor.com',
+  description: 'Twelve-key input pads and local training software for people who draw for a living.',
+  foundingLocation: { '@type': 'Place', name: 'China' },
+  sameAs: [],
+};
 ---
-<Layout title={pageData?.title || 'VMT 母版站'}>
-  {pageData ? (
-    <div>
-      <div style="background: #f4f4f5; padding: 2rem; border-radius: 8px; margin-bottom: 2rem;">
-        <h1 data-tina-field={tinaField(pageData, 'title')}>{pageData.title}</h1>
-        <p data-tina-field={tinaField(pageData, 'seoDesc')}>{pageData.seoDesc}</p>
-      </div>
-      <div data-tina-field={tinaField(pageData, 'body')}>
-        <TinaMarkdown content={pageData.body} />
-      </div>
+<Layout
+  title="Bindvor — Twelve keys that light the next one"
+  description="A 12-key CAD pad that binds the commands you actually use and lights the next key in sequence, plus training software that grades real drawings on your own machine."
+  jsonLd={jsonLd}
+>
+  <p class="eyebrow">Bindvor</p>
+  <h1>Twelve keys that light the next one.</h1>
+  <p class="lede">
+    One pad for AutoCAD, SolidWorks, SketchUp and Revit. The keys bind the commands you actually
+    use, and when a command needs a sequence, the pad lights the next key so you stop hunting menus.
+  </p>
+
+  <div class="actions">
+    <a class="btn" href="/b12/">See the 12 keys</a>
+    <a class="btn btn-ghost" href="/drill/">Try Drill on your drawing</a>
+  </div>
+
+  <hr />
+
+  <div class="grid-2">
+    <div class="card">
+      <h3>B12 — the pad</h3>
+      <p>
+        Twelve machined keys, two layers, per-application profiles. Aluminum or stabilized timber,
+        screwed together so you can open it and repair it.
+      </p>
+      <p><a href="/b12/">Specifications →</a></p>
     </div>
-  ) : (
-    <div><h1>欢迎来到母版站</h1><p>请去后台创建 home.md 并保存。</p></div>
-  )}
+    <div class="card">
+      <h3>Drill — the training</h3>
+      <p>
+        Practice the same commands on real drawings. Grading runs entirely on your machine —
+        drawings never leave your computer.
+      </p>
+      <p><a href="/drill/">How grading works →</a></p>
+    </div>
+  </div>
+
+  <h2>Why twelve, and why light</h2>
+  <p class="prose">
+    A full keyboard can afford to be vague: 104 keys, printed legends, your eyes do the work.
+    Twelve keys cannot. If you cannot tell which key comes next, the device is just a smaller
+    keyboard with fewer options — and a smaller keyboard is a worse keyboard.
+  </p>
+  <p class="prose">
+    So the lights are not decoration. They are the only output channel the device has, and they
+    follow five fixed layers: self-test, idle, guide, verdict, alert.
+    <a href="/blog/light-language-12-key-cad-keypad/">Read how the light language works →</a>
+  </p>
+
+  <h2>Writing</h2>
+  <ul class="post-list">
+    <li>
+      <a href="/blog/light-language-12-key-cad-keypad/">Light Language: Why a 12-Key CAD Keypad Needs It</a>
+      <div class="post-meta">2026-11-29 · design</div>
+    </li>
+  </ul>
+
+  <CTA
+    title="Start with your own drawing"
+    body="Drill runs on your machine. Install it, point it at a drawing you already finished, and see what it grades."
+    primary={{ href: '/drill/', label: 'See how Drill grades' }}
+    secondary={{ href: '/contact/', label: 'Ask a question' }}
+  />
 </Layout>

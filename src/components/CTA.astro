@@ -1,0 +1,14 @@
+---
+// 行动号召：手册规定禁用 Learn more / Get started today
+// 全部用具体动作描述，且只给两个出口，避免选择过载
+interface Props { title: string; body?: string; primary?: { href: string; label: string }; secondary?: { href: string; label: string } }
+const { title, body, primary, secondary } = Astro.props;
+---
+<section style="border-top:1px solid var(--line);margin-top:56px;padding-top:32px;">
+  <h2 style="margin-top:0;">{title}</h2>
+  {body && <p class="lede">{body}</p>}
+  <div class="actions">
+    {primary && <a class="btn" href={primary.href}>{primary.label}</a>}
+    {secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
+  </div>
+</section>

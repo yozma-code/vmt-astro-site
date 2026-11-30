@@ -1,0 +1,32 @@
+# 明确允许主流 AI 检索爬虫：GEO/AEO 的前提是被它们读到
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /tina
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: Claude-Web
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
+Allow: /
+
+# 主域 sitemap（由 scripts/gen-seo.mjs 在构建后生成）
+Sitemap: https://bindvor.com/sitemap-index.xml
