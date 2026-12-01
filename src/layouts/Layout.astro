@@ -94,6 +94,9 @@ const siteJsonLd = {
   <meta name="twitter:image" content={ogImage} />
 
   <meta name="bv-track" content={import.meta.env.PUBLIC_TRACK_ENDPOINT || ''} />
+  {/* 公开 Lead 表单端点：默认指向已验证的公网入口（Cloudflare Tunnel → 8204）；
+      构建时可用 PUBLIC_LEAD_ENDPOINT 覆盖。表单组件读这个 meta 才知道往哪提交。 */}
+  <meta name="bv-lead-endpoint" content={import.meta.env.PUBLIC_LEAD_ENDPOINT || 'https://api.bindvor.com/api/leads'} />
   <link rel="alternate" type="application/rss+xml" title="Bindvor Writing" href={`${site}/rss.xml`} />
   {alternates && Object.entries(alternates).map(([l, href]) => (
     <link rel="alternate" hreflang={l} href={href.startsWith('http') ? href : site + href} />

@@ -1,5 +1,6 @@
 ---
 import Layout from '../layouts/Layout.astro';
+import LeadForm from '../components/LeadForm.astro';
 
 const email = 'hello@bindvor.com';
 ---
@@ -13,10 +14,13 @@ const email = 'hello@bindvor.com';
     One inbox, read by the person who builds the thing. No ticket system, no chatbot.
   </p>
 
-  <h2>Email</h2>
-  <p class="mono" style="font-size:1.15rem;">
-    <a href={`mailto:${email}`}>{email}</a>
-  </p>
+  <LeadForm
+    source="contact-page"
+    title="Send a direct note"
+    description="Availability, a drawing to try, or the awkward question you have been holding back. One message, one reply."
+    placeholder="you@studio.com"
+    submitLabel="Send the note"
+  />
 
   <h2>What to include</h2>
   <ul>
@@ -24,6 +28,11 @@ const email = 'hello@bindvor.com';
     <li><strong>Drill:</strong> what kind of drawing you work with, and which software.</li>
     <li><strong>Anything else:</strong> the awkward questions are the useful ones.</li>
   </ul>
+
+  <h2>Or write directly</h2>
+  <p class="mono" style="font-size:1.15rem;">
+    <a href={`mailto:${email}`}>{email}</a>
+  </p>
 
   <div class="callout">
     <p>

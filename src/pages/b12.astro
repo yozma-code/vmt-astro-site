@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
+import LeadForm from '../components/LeadForm.astro';
 
 const specs = [
   { k: 'Keys', v: '12 physical, 2 layers (24 commands)' },
@@ -115,5 +116,13 @@ const jsonLd = {
     body="First batch is a validation run. If you want to be told when it ships, send a note — no list, no sequences."
     primary={{ href: '/contact/', label: 'Ask about availability' }}
     secondary={{ href: '/drill/', label: 'See the training side' }}
+  />
+
+  <LeadForm
+    source="b12-availability"
+    title="Ask about availability"
+    description="Tell us which version (A or T) and where it would ship. We reply when there is something real to say."
+    placeholder="you@studio.com"
+    submitLabel="Send the note"
   />
 </Layout>
