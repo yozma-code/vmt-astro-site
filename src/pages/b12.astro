@@ -2,7 +2,6 @@
 import Layout from '../layouts/Layout.astro';
 import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
-import CTA from '../components/CTA.astro';
 import LeadForm from '../components/LeadForm.astro';
 
 const specs = [
@@ -111,13 +110,6 @@ const jsonLd = {
 
   <FAQ items={faq} />
 
-  <CTA
-    title="Availability"
-    body="First batch is a validation run. If you want to be told when it ships, send a note — no list, no sequences."
-    primary={{ href: '/contact/', label: 'Ask about availability' }}
-    secondary={{ href: '/drill/', label: 'See the training side' }}
-  />
-
   <LeadForm
     source="b12-availability"
     title="Ask about availability"
@@ -125,4 +117,8 @@ const jsonLd = {
     placeholder="you@studio.com"
     submitLabel="Send the note"
   />
+
+  <p class="prose" style="margin-top:1.5rem;">
+    <a href="/drill/">See the training side →</a>
+  </p>
 </Layout>
