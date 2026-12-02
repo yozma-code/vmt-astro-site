@@ -1,8 +1,8 @@
 ---
 title: "Local CAD Drawing Review Without the Upload"
 seoDesc: "A 12-key CAD keyboard with local drawing review: 202 tasks, 1,803 stages, and no cloud upload. See what BindVor CAD actually does."
-date: "2026-12-02T05:12:38Z"
 lang: "en"
+date: "2026-12-02T05:12:38Z"
 ---
 
 # Local CAD Drawing Review Without the Upload
