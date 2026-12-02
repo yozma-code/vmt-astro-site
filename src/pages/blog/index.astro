@@ -5,7 +5,7 @@ import path from 'path';
 import matter from 'gray-matter';
 
 // 直接从 content/blogs 读文件列表。
-// 用文件系统而非内容集合：写法简单、Tina 也能读同一批文件，不引入第二套 schema。
+// 用文件系统而非内容集合：写法简单，且与 geo-audit 共用同一批 markdown 源文件。
 const dir = path.join(process.cwd(), 'content/blogs');
 const posts = (fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith('.md')) : [])
   .map((f) => {
