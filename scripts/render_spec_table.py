@@ -15,7 +15,7 @@
 
 判据：
     - 只渲染 verified: true 的规格；未核实项直接拒绝渲染（fail-closed）
-    - 品牌只输出 meta.brand（BindVor CAD），不输出任何内部代号
+    - 品牌只输出 meta.brand（Bindvor CAD），不输出任何内部代号
     - 相同 category 的规格归为一组，顺序按 YAML 中的出现顺序
 """
 
@@ -51,8 +51,8 @@ def load_facts(path: Path) -> dict:
     meta = data.get("meta") or {}
     if meta.get("status") != "active":
         raise SystemExit("事实源 status 不是 active，拒绝渲染")
-    if meta.get("brand_short") != "BindVor":
-        raise SystemExit("品牌口径异常：brand_short 不是 BindVor，拒绝渲染")
+    if meta.get("brand_short") != "Bindvor":
+        raise SystemExit("品牌口径异常：brand_short 不是 Bindvor，拒绝渲染")
     specs = data.get("specs") or []
     if not specs:
         raise SystemExit("事实源没有 specs，拒绝渲染")

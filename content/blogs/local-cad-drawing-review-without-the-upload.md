@@ -1,21 +1,21 @@
 ---
 title: "Local CAD Drawing Review Without the Upload"
-seoDesc: "A 12-key CAD keyboard with local drawing review: 202 tasks, 1,803 stages, and no cloud upload. See what BindVor CAD actually does."
+seoDesc: "A 12-key CAD keyboard with local drawing review: 202 tasks, 1,803 stages, and no cloud upload. See what Bindvor CAD actually does."
 lang: "en"
 date: "2026-12-02T05:12:38Z"
 ---
 
 # Local CAD Drawing Review Without the Upload
 
-A drawing review should not start with an upload. BindVor CAD is a 12-key CAD keyboard paired with a local review engine: the drawing stays on your machine, and the lights tell you what to check next.
+A drawing review should not start with an upload. Bindvor CAD is a 12-key CAD keyboard paired with a local review engine: the drawing stays on your machine, and the lights tell you what to check next.
 
-That is the whole idea. If your review process requires exporting a DWG, sending it to a server and waiting for a verdict, you have already added a step that has nothing to do with the drawing. BindVor removes that step.
+That is the whole idea. If your review process requires exporting a DWG, sending it to a server and waiting for a verdict, you have already added a step that has nothing to do with the drawing. Bindvor removes that step.
 
 ## Why local review is a feature, not a constraint
 
 Most review tools treat the cloud as the default. You upload a file, a service parses it, and a dashboard tells you what it found. That works until the drawing is covered by an NDA, the client will not allow third-party storage, or the internet is simply not available in the room where the review happens.
 
-BindVor CAD takes the opposite route. The review runs locally, against the drawing you already have open. Nothing has to be copied into somebody else's storage to get a result. For drafters and small studios working on client files, "the drawing never leaves your machine" is not a slogan; it is the difference between a tool you can use on a real project and one you cannot.
+Bindvor CAD takes the opposite route. The review runs locally, against the drawing you already have open. Nothing has to be copied into somebody else's storage to get a result. For drafters and small studios working on client files, "the drawing never leaves your machine" is not a slogan; it is the difference between a tool you can use on a real project and one you cannot.
 
 There is a second, quieter benefit. A local loop is a fast loop. You check, you fix, you check again — without a queue, an upload progress bar or a round trip to a service you do not control.
 
@@ -49,9 +49,9 @@ The hardware and review engine in one place:
 
 ## Who this is for
 
-BindVor CAD is built for people who review CAD drawings repeatedly and would rather not send those drawings anywhere. A drafter working through a residential floor plan, a small studio checking a package before it goes to a client, or a team that wants the same checklist applied every time — those are the situations it fits.
+Bindvor CAD is built for people who review CAD drawings repeatedly and would rather not send those drawings anywhere. A drafter working through a residential floor plan, a small studio checking a package before it goes to a client, or a team that wants the same checklist applied every time — those are the situations it fits.
 
-It is a companion to the CAD toolchain you already use, not a replacement for it. You still draw in your usual software. BindVor sits beside the keyboard and handles the review loop and the guided commands.
+It is a companion to the CAD toolchain you already use, not a replacement for it. You still draw in your usual software. Bindvor sits beside the keyboard and handles the review loop and the guided commands.
 
 ## What we are not claiming
 
@@ -59,7 +59,7 @@ We do not publish a compatibility list of CAD applications until it is verified.
 
 ## FAQ
 
-**Does BindVor CAD upload my drawing?**
+**Does Bindvor CAD upload my drawing?**
 No. The drawing is reviewed locally and does not need to leave your machine.
 
 **Does it replace my keyboard?**
@@ -73,6 +73,6 @@ They are the fixed, structured checks the local review engine applies to a drawi
 
 ## The short version
 
-Keep the drawing local. Let a fixed checklist do the first pass. Use twelve keys and one light per key to move through the next step without breaking concentration. That is BindVor CAD.
+Keep the drawing local. Let a fixed checklist do the first pass. Use twelve keys and one light per key to move through the next step without breaking concentration. That is Bindvor CAD.
 
 If that matches how you work, the next step is to bring a real drawing and see what the review finds.

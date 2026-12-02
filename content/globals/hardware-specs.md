@@ -1,4 +1,4 @@
-# BindVor CAD hardware specifications
+# Bindvor CAD hardware specifications
 
 <!-- 本表由 scripts/render_spec_table.py 从 hardware_spec.yaml 自动生成，请勿手工编辑。修改规格请改事实源后重新渲染。 -->
 
@@ -32,4 +32,4 @@
 
 ---
 
-_Source: hardware_spec.yaml v1 (sha256 51007c2fdb76) updated 2026-12-02._
+_Source: hardware_spec.yaml v1 (sha256 32805bda75e8) updated 2026-12-02._

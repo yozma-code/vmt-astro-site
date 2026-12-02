@@ -77,6 +77,6 @@ That is why the verdict layer uses timing as well as color. Brightness tops out 
 
 ---
 
-*BindVor builds a 12-key pad and training software for people who draw for a living. Drawings are graded on your own machine, never uploaded.*
+*Bindvor builds a 12-key pad and training software for people who draw for a living. Drawings are graded on your own machine, never uploaded.*
 
 *Related: [why CAD shortcuts break when you switch software](/blog/) · [all writing](/blog/)*

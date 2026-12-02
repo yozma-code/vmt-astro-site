@@ -19,8 +19,8 @@ spec.loader.exec_module(mod)
 
 
 VALID = """meta:
-  brand: BindVor CAD
-  brand_short: BindVor
+  brand: Bindvor CAD
+  brand_short: Bindvor
   version: 1
   updated: 2026-12-02
   status: active
@@ -47,7 +47,7 @@ class RenderSpecTableTest(unittest.TestCase):
     def test_valid_renders_brand_and_specs(self):
         data = mod.load_facts(self.write(VALID))
         md = mod.render(data, "0" * 64)
-        self.assertIn("# BindVor CAD", md)
+        self.assertIn("# Bindvor CAD", md)
         self.assertIn("| Keys | 12 keys |", md)
         self.assertIn("| MCU | RP2040 |", md)
         self.assertNotIn("AXON", md)
@@ -58,7 +58,7 @@ class RenderSpecTableTest(unittest.TestCase):
             mod.load_facts(self.write(bad))
 
     def test_wrong_brand_fails_closed(self):
-        bad = VALID.replace("brand_short: BindVor", "brand_short: Other")
+        bad = VALID.replace("brand_short: Bindvor", "brand_short: Other")
         with self.assertRaises(SystemExit):
             mod.load_facts(self.write(bad))
 
