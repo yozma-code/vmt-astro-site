@@ -11,16 +11,16 @@
 
 ### 1.1 一句话
 
-**Bindvor 把 CAD 操作绑定到标准——先让你练对，再让你不用想。**
+**BindVor 把 CAD 操作绑定到标准——先让你练对，再让你不用想。**
 
 英文版（对外主用）：
-> **Bindvor binds CAD commands to standards — first you learn them right, then you stop thinking about them.**
+> **BindVor binds CAD commands to standards — first you learn them right, then you stop thinking about them.**
 
 ### 1.2 词源与发音
 
 | 项 | 内容 |
 |---|---|
-| 拼写 | `Bindvor` |
+| 拼写 | `BindVor` |
 | 发音 | /ˈbaɪnd.vɔːr/（BIND-vor，重音在首音节） |
 | 构词 | `bind`（绑定、约束）+ `vor`（承载单元） |
 | 语义锚点 | keybinding / bind to spec / geometric constraint |
@@ -63,22 +63,22 @@ BINDVOR                母品牌（公司 + 品牌）
 ├── B12                硬件产品线（12 键）
 │   ├── B12-A          铝合金版
 │   └── B12-T          稳定化木材版
-└── Bindvor Drill      训练产品线（软件）
+└── BindVor Drill      训练产品线（软件）
 ```
 
 ### 2.2 命名规则
 
 | 对象 | 规则 | 示例 |
 |---|---|---|
-| 母品牌 | 全大写书写，正文首字母大写 | BINDVOR / Bindvor |
+| 母品牌 | 全大写书写，正文首字母大写 | BINDVOR / BindVor |
 | 硬件型号 | `B` + 键数 + `-` + 材质首字母 | B12-A / B12-T |
-| 软件产品 | `Bindvor` + 单词，词需有强度感 | Bindvor Drill |
+| 软件产品 | `BindVor` + 单词，词需有强度感 | BindVor Drill |
 | SKU 后缀 | 材质/连接方式，不用颜色命名 | B12-T-W（无线） |
 
 ### 2.3 禁用写法
 
 - ❌ `Bind Vor` / `Bind-Vor` / `bindvor`（正文中）
-- ❌ `Bindvor B12 keyboard`（型号与品类连写，应分开：`B12` 或 `Bindvor B12`）
+- ❌ `BindVor B12 keyboard`（型号与品类连写，应分开：`B12` 或 `BindVor B12`）
 - ❌ 任何中文官方译名（见 2.4）
 - ❌ SKU 用颜色命名（`B12-Black` 会随配色变化而失效）
 
@@ -88,9 +88,9 @@ BINDVOR                母品牌（公司 + 品牌）
 
 | 场合 | 写法 |
 |---|---|
-| 国内供应链沟通、内部代号 | 直接 `B12` 或 `Bindvor` |
+| 国内供应链沟通、内部代号 | 直接 `B12` 或 `BindVor` |
 | 国内内容平台（如启用） | 内部代号「榫」，仅在正文说明时使用 |
-| **国内商标防御** | 申请组合件「榫 Bindvor」（详见 §10） |
+| **国内商标防御** | 申请组合件「榫 BindVor」（详见 §10） |
 
 ---
 
@@ -103,7 +103,7 @@ BINDVOR                母品牌（公司 + 品牌）
 ### 3.2 两条线是漏斗，不是并列
 
 ```
-Bindvor Drill（练）  ──→  B12（用）
+BindVor Drill（练）  ──→  B12（用）
    认知层 / 引流              工具层 / 变现
    免费或低价                 $180–260
 ```
@@ -123,7 +123,7 @@ Bindvor Drill（练）  ──→  B12（用）
 2. 能用 `bind`（绑定到标准）解释，不需要新词根
 3. 边际成本近零（软件优先），或已有供应链复用（硬件）
 
-不满足任一条 → 另立品牌，不并入 Bindvor。
+不满足任一条 → 另立品牌，不并入 BindVor。
 
 ---
 
@@ -186,7 +186,7 @@ Bindvor Drill（练）  ──→  B12（用）
 | 定价 | A 版 $180–200；T 版 $240–260 |
 | 首批量 | 10 片 PCB（嘉立创），用于验证与种子用户 |
 
-### 5.2 Bindvor Drill 训练
+### 5.2 BindVor Drill 训练
 
 | 项 | 定义 |
 |---|---|
@@ -261,7 +261,7 @@ Bindvor Drill（练）  ──→  B12（用）
 
 ### 6.5 Logo 使用
 
-- **视觉组合**可用：`榫 Bindvor` 或 `BINDVOR` + 图形
+- **视觉组合**可用：`榫 BindVor` 或 `BINDVOR` + 图形
 - **法律组合**仅 `BINDVOR` 单独注册（见 §10）
 - 最小字高、留白规则在视觉稿定稿后补入本册
 
@@ -325,13 +325,13 @@ Try Drill on your drawing →   （训练线）
 ### 8.1 三档表述
 
 **一句话（logo 旁、社媒 bio）**
-> Bindvor binds CAD commands to standards.
+> BindVor binds CAD commands to standards.
 
 **三句话（首页 hero）**
 > One 12-key pad for AutoCAD, SolidWorks, SketchUp and Revit. The keys light the next step, so you stop hunting menus. Machined aluminum or stabilized timber — built to be opened and repaired.
 
 **一段话（About / 媒体 kits）**
-> Bindvor builds input hardware and training software for people who draw for a living. The B12 is a 12-key pad that binds the commands you actually use, and lights the next key in sequence, switching profiles per application. Bindvor Drill trains the same commands on real drawings and grades the result entirely on your own machine — drawings never leave your computer. Solid, machined, repairable.
+> BindVor builds input hardware and training software for people who draw for a living. The B12 is a 12-key pad that binds the commands you actually use, and lights the next key in sequence, switching profiles per application. BindVor Drill trains the same commands on real drawings and grades the result entirely on your own machine — drawings never leave your computer. Solid, machined, repairable.
 
 ### 8.2 禁止的表达顺序
 
@@ -389,7 +389,7 @@ Try Drill on your drawing →   （训练线）
 | **美国** | `BINDVOR`（文字） | Class 9 | **P0** |
 | 欧盟 | `BINDVOR` | Class 9 | P1（有欧洲订单时） |
 | **中国** | `BINDVOR`（文字） | Class 9 | **P0**（防供应商抢注） |
-| 中国 | `榫 Bindvor`（组合） | Class 9 | P0（覆盖中文视觉组合） |
+| 中国 | `榫 BindVor`（组合） | Class 9 | P0（覆盖中文视觉组合） |
 
 **为什么国内要两件**：组合件保护整体视觉，但他人单用 `BINDVOR` 可能不侵权；纯文字件补这个漏洞。且单字「榫」显著性弱易被驳，组合件里含英文则显著性足够。
 

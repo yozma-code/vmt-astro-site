@@ -118,12 +118,12 @@ const postLines = posts
   .map((p) => `- [${p.title}](${SITE}/blog/${p.slug}/)${p.desc ? `: ${p.desc.slice(0, 160)}` : ''}`)
   .join('\n');
 
-const llms = `# Bindvor
+const llms = `# BindVor
 
 > Twelve-key input pads and local training software for people who draw for a living. One pad for AutoCAD, SolidWorks, SketchUp and Revit; training that never uploads your drawings.
 
 ## Core pages
-- [Home](${SITE}/): what Bindvor makes, in one page
+- [Home](${SITE}/): what BindVor makes, in one page
 - [B12](${SITE}/b12/): 12-key CAD pad — specifications, materials, price range
 - [Drill](${SITE}/drill/): local training software that grades drawings without uploading them
 - [Writing](${SITE}/blog/): measured notes on CAD input and command frequency

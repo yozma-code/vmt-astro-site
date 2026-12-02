@@ -10,7 +10,6 @@
     "build": "node scripts/normalize-content.mjs --strict && astro build && node scripts/gen-seo.mjs",
     "preview": "astro preview",
     "astro": "astro",
-    "dev:cms": "ENABLE_TINA=1 tinacms dev -c \"astro dev --host\"",
     "check": "node scripts/normalize-content.mjs",
     "check:strict": "node scripts/normalize-content.mjs --strict",
     "specs:render": "python3 scripts/render_spec_table.py --out content/globals/hardware-specs.md",
@@ -18,14 +17,8 @@
   },
   "dependencies": {
     "@astrojs/node": "^11.1.9",
-    "@astrojs/react": "^7.1.1",
-    "@tinacms/astro": "^0.8.0",
-    "@tinacms/cli": "^4.0.3",
     "astro": "^7.4.2",
     "gray-matter": "^4.0.3",
-    "marked": "^18.1.1",
-    "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "tinacms": "^3.15.0"
+    "marked": "^18.1.1"
   }
 }

@@ -47,7 +47,7 @@ grep -o 'canonical" href="[^"]*"' dist/index.html
 ```
 
 - [ ] `sitemap-0.xml` 里有意料之中的页面数
-- [ ] `llms.txt` 第一行是 `# Bindvor — ...`（如还是 VMT，改 `scripts/gen-seo.mjs` 的标题段）
+- [ ] `llms.txt` 第一行是 `# BindVor — ...`（如还是 VMT，改 `scripts/gen-seo.mjs` 的标题段）
 - [ ] `canonical` 指向 `https://bindvor.com/`，**不是** `*.pages.dev`
 
 > ⚠️ 这里最容易出错：canonical 若仍指向 pages.dev，说明 `astro.config.mjs` 的 `site` 没生效，回头查。
