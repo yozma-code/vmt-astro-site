@@ -4,18 +4,17 @@ import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
 
+// 只列 hardware_spec.yaml 里已核实的 8 项。材质、连接、可拆修属于设计说明，
+// 不写成带数字的规格声明；价格一律留给结账页，避免过期与红线。
 const specs = [
-  { k: 'Keys', v: '12 physical, 2 layers (24 commands)' },
-  { k: 'Switches', v: 'MX-compatible, hot-swap' },
-  { k: 'Body', v: '6063 aluminum, hard anodized, graphite grey' },
-  { k: 'Timber option', v: 'Stabilized hardwood top plate, graphite-stained' },
-  { k: 'Construction', v: 'Multi-piece, screwed — openable and repairable' },
-  { k: 'Weight', v: 'A: 780 g ± 40 g · T: 820 g ± 40 g' },
-  { k: 'Connection', v: 'USB-C, wired (wireless in a later SKU)' },
-  { k: 'Firmware', v: 'CAD profiles for AutoCAD, SolidWorks, SketchUp, Revit' },
-  { k: 'Remapping', v: 'VIA protocol supported' },
-  { k: 'Lighting', v: '12-key LED array, 5 semantic layers' },
-  { k: 'Price', v: 'A: $180–200 · T: $240–260' },
+  { k: 'Keys', v: '12 physical, 2 layers' },
+  { k: 'Per-key light', v: 'RGB NeoPixel, one per key' },
+  { k: 'Key order', v: 'Zodiac sequence (ecliptic)' },
+  { k: 'Brightness', v: '60% max in normal use, 40% in self-test' },
+  { k: 'MCU', v: 'RP2040' },
+  { k: 'Flash', v: '2 MB' },
+  { k: 'Display', v: 'SH1106G, 128×64 OLED' },
+  { k: 'Connection', v: 'USB-C, wired' },
 ];
 
 const faq = [
@@ -25,7 +24,7 @@ const faq = [
   },
   {
     q: 'Can I remap the keys?',
-    a: 'Yes. The pad ships with four CAD profiles and supports VIA, so key assignments, macros and layers are yours to change. The guiding sequence is fixed — that part is the product.',
+    a: 'Yes. The pad ships with profiles you can change and supports VIA, so key assignments, macros and layers are yours. The guiding sequence is fixed — that part is the product.',
   },
   {
     q: 'Do the lights work in daylight?',
@@ -37,41 +36,172 @@ const faq = [
   },
 ];
 
+const shopBase = (import.meta.env.PUBLIC_SHOP_URL || 'https://shop.bindvor.com').replace(/\/$/, '');
+const shopHref = /^https?:\/\//.test(shopBase) ? `${shopBase}/products/b12` : shopBase;
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Product',
   name: 'Bindvor B12',
   brand: { '@type': 'Brand', name: 'Bindvor' },
-  description: 'A 12-key input pad for CAD work with per-application profiles and a five-layer light language that guides the next command.',
+  description: 'A 12-key command pad for CAD work, with per-key light guidance and a local drawing review workflow.',
   category: 'Computer Input Device',
   material: 'Aluminum, stabilized hardwood',
   additionalProperty: [
     { '@type': 'PropertyValue', name: 'Keys', value: '12' },
-    { '@type': 'PropertyValue', name: 'Layers', value: '2' },
-    { '@type': 'PropertyValue', name: 'Connection', value: 'USB-C wired' },
+    { '@type': 'PropertyValue', name: 'Per-key light', value: 'RGB NeoPixel' },
+    { '@type': 'PropertyValue', name: 'MCU', value: 'RP2040' },
+    { '@type': 'PropertyValue', name: 'Display', value: 'SH1106G 128x64 OLED' },
   ],
 };
 ---
 <Layout
   title="B12 — 12-key CAD pad | Bindvor"
-  description="A 12-key pad for AutoCAD, SolidWorks, SketchUp and Revit. Machined aluminum or stabilized timber, VIA remapping, and a light language that guides the next command."
+  description="A 12-key command pad for CAD work, with per-key light guidance and a local drawing review workflow. Machined aluminum or stabilized timber."
   type="product"
   jsonLd={jsonLd}
 >
+  <figure class="hero-figure" aria-label="B12 key layout with a guided light sequence">
+    <svg viewBox="0 0 600 300" role="img">
+      <title>B12 key layout</title>
+      <desc>Twelve keys in a four by three grid. Three keys light in sequence to show the next step.</desc>
+      <rect x="30" y="30" width="540" height="240" rx="18" fill="#1b1b1b" stroke="#333" stroke-width="1"/>
+      <rect x="44" y="44" width="512" height="212" rx="12" fill="none" stroke="#2c2c2c" stroke-width="1"/>
+      <g fill="#2b2b2b" stroke="#3a3a3a" stroke-width="1">
+        <rect x="62" y="62" width="110" height="52" rx="8"/>
+        <rect x="184" y="62" width="110" height="52" rx="8"/>
+        <rect x="306" y="62" width="110" height="52" rx="8"/>
+        <rect x="428" y="62" width="110" height="52" rx="8"/>
+        <rect x="62" y="126" width="110" height="52" rx="8"/>
+        <rect x="184" y="126" width="110" height="52" rx="8"/>
+        <rect x="306" y="126" width="110" height="52" rx="8"/>
+        <rect x="428" y="126" width="110" height="52" rx="8"/>
+        <rect x="62" y="190" width="110" height="52" rx="8"/>
+        <rect x="184" y="190" width="110" height="52" rx="8"/>
+        <rect x="306" y="190" width="110" height="52" rx="8"/>
+        <rect x="428" y="190" width="110" height="52" rx="8"/>
+      </g>
+      <g fill="#8fe3b0" opacity="0.18">
+        <circle cx="117" cy="100" r="3.5"/>
+        <circle cx="239" cy="100" r="3.5"/>
+        <circle cx="361" cy="100" r="3.5"/>
+        <circle cx="483" cy="100" r="3.5"/>
+        <circle cx="117" cy="164" r="3.5"/>
+        <circle cx="239" cy="164" r="3.5"/>
+        <circle cx="361" cy="164" r="3.5"/>
+        <circle cx="483" cy="164" r="3.5"/>
+        <circle cx="117" cy="228" r="3.5"/>
+        <circle cx="239" cy="228" r="3.5"/>
+        <circle cx="361" cy="228" r="3.5"/>
+        <circle cx="483" cy="228" r="3.5"/>
+      </g>
+      <g>
+        <circle class="led led-a" cx="117" cy="100" r="3.5" fill="#8fe3b0"/>
+        <circle class="led led-b" cx="239" cy="164" r="3.5" fill="#8fe3b0"/>
+        <circle class="led led-c" cx="361" cy="228" r="3.5" fill="#8fe3b0"/>
+      </g>
+      <circle cx="117" cy="100" r="10" fill="none" class="ring ring-a" stroke="#8fe3b0" stroke-width="1"/>
+      <circle cx="239" cy="164" r="10" fill="none" class="ring ring-b" stroke="#8fe3b0" stroke-width="1"/>
+      <circle cx="361" cy="228" r="10" fill="none" class="ring ring-c" stroke="#8fe3b0" stroke-width="1"/>
+    </svg>
+  </figure>
+
   <p class="eyebrow">B12</p>
-  <h1>Twelve keys, two layers, four applications.</h1>
+  <h1>Twelve keys. One light for the next step.</h1>
   <p class="lede">
-    The commands you actually use, bound to keys that light the next step. Machined body,
+    A command pad for CAD work. The key you need next is the one that lights. Machined body,
     screwed together, built to be opened and repaired.
   </p>
+  <div class="actions">
+    <a class="btn" href={shopHref} data-shop-link>Buy B12</a>
+    <a class="btn btn-ghost" href="#ask-about-b12">Ask about availability</a>
+  </div>
+
+  <h2>The next key lights</h2>
+  <p class="prose">
+    You press a key. The command goes to whichever application has focus. If that command needs a
+    second or third key, only the next one lights. In training mode the pad reports right or wrong
+    in color and rhythm, so you can see the correction without looking away from the drawing.
+  </p>
+
+  <h2>What it checks</h2>
+  <p class="prose">
+    A drawing goes in, a verdict comes back with the differences marked. The three panels below are
+    illustrative: reference, your drawing, and the delta the review points at.
+  </p>
+  <div class="check-grid">
+    <figure class="check-card">
+      <svg viewBox="0 0 220 160" role="img" aria-label="Reference drawing">
+        <rect x="18" y="18" width="184" height="124" fill="none" stroke="#1b1b1b" stroke-width="1.5"/>
+        <line x1="78" y1="18" x2="78" y2="98" stroke="#1b1b1b" stroke-width="1.2"/>
+        <line x1="78" y1="98" x2="202" y2="98" stroke="#1b1b1b" stroke-width="1.2"/>
+        <line x1="132" y1="98" x2="132" y2="142" stroke="#1b1b1b" stroke-width="1.2"/>
+        <path d="M18 118 L48 118" stroke="#1b1b1b" stroke-width="2.4"/>
+        <circle cx="188" cy="34" r="9" fill="none" stroke="#1a6e3c" stroke-width="1.6"/>
+        <path d="M183 34 L187 38 L193 30" fill="none" stroke="#1a6e3c" stroke-width="1.6"/>
+      </svg>
+      <figcaption>Reference</figcaption>
+    </figure>
+    <figure class="check-card">
+      <svg viewBox="0 0 220 160" role="img" aria-label="Your drawing with an offset wall">
+        <rect x="18" y="18" width="184" height="124" fill="none" stroke="#1b1b1b" stroke-width="1.5"/>
+        <line x1="84" y1="18" x2="84" y2="98" stroke="#1b1b1b" stroke-width="1.2"/>
+        <line x1="84" y1="98" x2="202" y2="98" stroke="#1b1b1b" stroke-width="1.2"/>
+        <line x1="138" y1="98" x2="138" y2="142" stroke="#1b1b1b" stroke-width="1.2"/>
+        <path d="M18 118 L48 118" stroke="#1b1b1b" stroke-width="2.4"/>
+        <circle cx="84" cy="56" r="16" fill="none" stroke="#b33a2e" stroke-width="1.4" stroke-dasharray="4 3"/>
+      </svg>
+      <figcaption>Your drawing</figcaption>
+    </figure>
+    <figure class="check-card">
+      <svg viewBox="0 0 220 160" role="img" aria-label="Delta view">
+        <line x1="70" y1="18" x2="70" y2="98" stroke="#c9c6bf" stroke-width="1.2"/>
+        <line x1="84" y1="18" x2="84" y2="98" stroke="#b33a2e" stroke-width="1.6"/>
+        <line x1="70" y1="56" x2="84" y2="56" stroke="#b33a2e" stroke-width="1.2"/>
+        <circle cx="77" cy="56" r="18" fill="none" stroke="#b33a2e" stroke-width="1.4"/>
+        <text x="96" y="60" font-size="10" fill="#b33a2e">offset</text>
+      </svg>
+      <figcaption>Delta</figcaption>
+    </figure>
+  </div>
+
+  <h2>Four questions, answered in place</h2>
+  <div class="check-grid four">
+    <div class="card">
+      <h3>Why is this different?</h3>
+      <p>The verdict points at the rule that was broken, not just the pixel that moved.</p>
+    </div>
+    <div class="card">
+      <h3>What should it look like?</h3>
+      <p>The reference view stays next to yours, so you compare instead of guessing.</p>
+    </div>
+    <div class="card">
+      <h3>Which command?</h3>
+      <p>It names the command that produces the correction, in the application you are already in.</p>
+    </div>
+    <div class="card">
+      <h3>Where do I look?</h3>
+      <p>It points to the exact segment of the walkthrough that covers this mistake.</p>
+    </div>
+  </div>
+
+  <h2>Product film</h2>
+  <div class="video-placeholder" role="img" aria-label="Product film placeholder">
+    <span class="play" aria-hidden="true"></span>
+    <p>Product film — coming with the first batch.</p>
+  </div>
 
   <h2>Specifications</h2>
   <SpecTable rows={specs} />
+  <p class="prose muted">
+    Only specs we can verify are listed. Material, finish and repairability are described below;
+    the total, shipping and taxes are shown at checkout.
+  </p>
 
   <h2>Two materials, one body</h2>
   <p class="prose">
     The body is the same in both versions: 6063 aluminum, machined, hard anodized, with an exposed
-    stainless fastener pattern and a steel plate inside for weight. The difference is the top plate.
+    stainless fastener pattern. The difference is the top plate.
   </p>
   <div class="grid-2">
     <div class="card">
@@ -93,32 +223,132 @@ const jsonLd = {
   <div class="callout">
     <p>
       <strong>On "solid":</strong> we mean density and repairability, not just metal. Every unit
-      carries weight on purpose, assembles with screws rather than adhesive, and can be opened
-      without destroying it.
+      assembles with screws rather than adhesive, and can be opened without destroying it.
     </p>
   </div>
 
-  <h2>How the keys behave</h2>
-  <ol class="steps">
-    <li>You press a key. The command goes to whichever application has focus.</li>
-    <li>If the command needs a second or third key, only the next key lights.</li>
-    <li>In training mode, the pad reports right or wrong in color and rhythm.</li>
-  </ol>
-  <p class="prose">
-    <a href="/blog/light-language-12-key-cad-keypad/">Read the full explanation of the light language →</a>
-  </p>
-
   <FAQ items={faq} />
 
-  <LeadForm
-    source="b12-availability"
-    title="Ask about availability"
-    description="Tell us which version (A or T) and where it would ship. We reply when there is something real to say."
-    placeholder="you@studio.com"
-    submitLabel="Send the note"
-  />
+  <div class="buy-box" id="buy">
+    <h2>Get one</h2>
+    <p class="prose">
+      The first batch is limited. The total, shipping and taxes are shown at checkout, in your currency.
+    </p>
+    <div class="actions">
+      <a class="btn" href={shopHref} data-shop-link>Buy B12</a>
+      <a class="btn btn-ghost" href="#ask-about-b12">Ask a question</a>
+    </div>
+  </div>
+
+  <div id="ask-about-b12">
+    <LeadForm
+      source="b12-availability"
+      title="Ask about availability"
+      description="Tell us which version (A or T) and where it would ship. We reply when there is something real to say."
+      placeholder="you@studio.com"
+      submitLabel="Send the note"
+    />
+  </div>
 
   <p class="prose" style="margin-top:1.5rem;">
-    <a href="/drill/">See the training side →</a>
+    <a href="/blog/light-language-12-key-cad-keypad/">Read the full explanation of the light language →</a>
   </p>
 </Layout>
+
+<style>
+  .hero-figure {
+    margin: 8px 0 28px;
+  }
+  .hero-figure svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+  @keyframes ledPulse {
+    0%, 16% { opacity: 1; }
+    20%, 100% { opacity: 0.14; }
+  }
+  @keyframes ringPulse {
+    0%, 16% { opacity: 0.9; }
+    20%, 100% { opacity: 0; }
+  }
+  .led { opacity: 0.14; animation: ledPulse 4.8s infinite; }
+  .ring { opacity: 0; animation: ringPulse 4.8s infinite; }
+  .led-b, .ring-b { animation-delay: 1.6s; }
+  .led-c, .ring-c { animation-delay: 3.2s; }
+
+  .check-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
+    margin: 20px 0 8px;
+  }
+  .check-grid.four {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .check-card {
+    margin: 0;
+    border: 1px solid var(--line);
+    padding: 12px;
+    background: var(--paper);
+  }
+  .check-card svg {
+    width: 100%;
+    height: auto;
+    display: block;
+    background: #fbfaf7;
+  }
+  .check-card figcaption {
+    font-size: 0.82rem;
+    margin-top: 8px;
+    color: var(--ink-3);
+  }
+  .video-placeholder {
+    position: relative;
+    aspect-ratio: 16 / 9;
+    border: 1px solid var(--line);
+    background: var(--paper-2);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin: 20px 0 8px;
+  }
+  .video-placeholder p {
+    font-size: 0.9rem;
+    color: var(--ink-3);
+    margin: 0;
+  }
+  .play {
+    width: 54px;
+    height: 54px;
+    border: 1px solid var(--ink);
+    border-radius: 50%;
+    position: relative;
+  }
+  .play::after {
+    content: "";
+    position: absolute;
+    left: 21px;
+    top: 17px;
+    border-left: 14px solid var(--ink);
+    border-top: 9px solid transparent;
+    border-bottom: 9px solid transparent;
+  }
+  .buy-box {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+  }
+  @media (max-width: 760px) {
+    .check-grid,
+    .check-grid.four {
+      grid-template-columns: 1fr;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .led { animation: none; opacity: 0.55; }
+    .ring { animation: none; opacity: 0; }
+  }
+</style>
