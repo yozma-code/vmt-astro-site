@@ -30,8 +30,13 @@ const iso = data.date ? new Date(data.date).toISOString() : undefined;
 
 // 商店地址：店未上线时把 PUBLIC_SHOP_URL 设为 /b12/ 即可回落到站内产品页，
 // 避免文章页出现死链。默认按 A 档直接指向 shop 子域。
-const shopBase = (import.meta.env.PUBLIC_SHOP_URL || 'https://shop.bindvor.com').replace(/\/$/, '');
-const shopHref = /^https?:\/\//.test(shopBase) ? `${shopBase}/products/b12` : shopBase;
+// 商品未定稿前不配置 PUBLIC_SHOP_URL：文章页不出现指向未上线商店的链接。
+const shopBase = (import.meta.env.PUBLIC_SHOP_URL || '').replace(/\/$/, '');
+const shopHref = shopBase
+  ? /^https?:\/\//.test(shopBase)
+    ? `${shopBase}/products/b12`
+    : shopBase
+  : '';
 
 // 结构化数据：BlogPosting + BreadcrumbList。
 // AI 引擎与结构化摘要靠它判断「这是一篇文章、谁写的、什么时候更新」。
@@ -77,8 +82,17 @@ const breadcrumbJsonLd = {
       <h2>See the hardware</h2>
       <p class="lede">Twelve keys, one light per key. The spec page only lists what we can verify.</p>
       <div class="actions">
-        <a class="btn" href={shopHref} data-shop-link>See B12 in the shop</a>
-        <a class="btn btn-ghost" href="#ask-about-b12">Ask about B12</a>
+        {shopHref ? (
+          <>
+            <a class="btn" href={shopHref} data-shop-link>See B12 in the shop</a>
+            <a class="btn btn-ghost" href="#ask-about-b12">Ask about B12</a>
+          </>
+        ) : (
+          <>
+            <a class="btn" href="#ask-about-b12">Ask about B12</a>
+            <a class="btn btn-ghost" href="/b12/">See the specs</a>
+          </>
+        )}
       </div>
     </aside>
 

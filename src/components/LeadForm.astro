@@ -64,6 +64,12 @@ const {
       placeholder="What would you like to know?"
     ></textarea>
 
+    {/* 默认不勾选：不勾只回一封事务性邮件，不排培育。 */}
+    <label class="lead-optin">
+      <input type="checkbox" name="marketing_opt_in" />
+      <span>Also send occasional build notes. Optional, and you can stop them anytime.</span>
+    </label>
+
     {/* honeypot：真人不可见，机器人会填。后端见 website 非空即静默接受 */}
     <div class="hp-field" aria-hidden="true">
       <label for={`lead-website-${source}`}>Website</label>
@@ -112,6 +118,15 @@ const {
     outline-offset: 1px;
   }
   .lead-form-fields textarea { resize: vertical; min-height: 84px; }
+  .lead-optin {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 0.85rem;
+    line-height: 1.45;
+    color: var(--ink-3);
+  }
+  .lead-optin input { margin-top: 3px; flex: 0 0 auto; }
   .lead-form-fields button { align-self: flex-start; cursor: pointer; }
   .lead-form-fields button[disabled] { opacity: 0.55; cursor: wait; }
   .lead-form-status { font-size: 0.9rem; min-height: 1.4em; margin: 12px 0 0; }
@@ -196,6 +211,7 @@ const {
         return;
       }
 
+      var optInEl = form.querySelector('input[name="marketing_opt_in"]');
       var payload = {
         email: email,
         name: email.split('@')[0],
@@ -203,6 +219,7 @@ const {
         article_slug: componentArticleSlug,
         utm: utm,
         landing_code: landingCode,
+        marketing_opt_in: !!(optInEl && optInEl.checked),
         intent: intent || 'Direct note from site form',
         lang: (document.documentElement.lang || 'en').slice(0, 20),
         website: website

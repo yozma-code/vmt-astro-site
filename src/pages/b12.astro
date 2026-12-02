@@ -36,8 +36,13 @@ const faq = [
   },
 ];
 
-const shopBase = (import.meta.env.PUBLIC_SHOP_URL || 'https://shop.bindvor.com').replace(/\/$/, '');
-const shopHref = /^https?:\/\//.test(shopBase) ? `${shopBase}/products/b12` : shopBase;
+// 商品未定稿前不配置 PUBLIC_SHOP_URL：按钮回落到留资，避免指向未上线的商店。
+const shopBase = (import.meta.env.PUBLIC_SHOP_URL || '').replace(/\/$/, '');
+const shopHref = shopBase
+  ? /^https?:\/\//.test(shopBase)
+    ? `${shopBase}/products/b12`
+    : shopBase
+  : '';
 
 const jsonLd = {
   '@context': 'https://schema.org',
@@ -113,8 +118,17 @@ const jsonLd = {
     screwed together, built to be opened and repaired.
   </p>
   <div class="actions">
-    <a class="btn" href={shopHref} data-shop-link>Buy B12</a>
-    <a class="btn btn-ghost" href="#ask-about-b12">Ask about availability</a>
+    {shopHref ? (
+      <>
+        <a class="btn" href={shopHref} data-shop-link>Buy B12</a>
+        <a class="btn btn-ghost" href="#ask-about-b12">Ask about availability</a>
+      </>
+    ) : (
+      <>
+        <a class="btn" href="#ask-about-b12">Get availability note</a>
+        <a class="btn btn-ghost" href="#specs">Read the specs</a>
+      </>
+    )}
   </div>
 
   <h2>The next key lights</h2>
@@ -191,7 +205,7 @@ const jsonLd = {
     <p>Product film — coming with the first batch.</p>
   </div>
 
-  <h2>Specifications</h2>
+  <h2 id="specs">Specifications</h2>
   <SpecTable rows={specs} />
   <p class="prose muted">
     Only specs we can verify are listed. Material, finish and repairability are described below;
@@ -235,8 +249,14 @@ const jsonLd = {
       The first batch is limited. The total, shipping and taxes are shown at checkout, in your currency.
     </p>
     <div class="actions">
-      <a class="btn" href={shopHref} data-shop-link>Buy B12</a>
-      <a class="btn btn-ghost" href="#ask-about-b12">Ask a question</a>
+      {shopHref ? (
+        <>
+          <a class="btn" href={shopHref} data-shop-link>Buy B12</a>
+          <a class="btn btn-ghost" href="#ask-about-b12">Ask a question</a>
+        </>
+      ) : (
+        <a class="btn" href="#ask-about-b12">Get availability note</a>
+      )}
     </div>
   </div>
 
