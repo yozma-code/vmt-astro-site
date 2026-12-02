@@ -4,5 +4,7 @@
 
 ## 其他文章
 
+- [AT Quality Check Techniques: A Practical Guide for CAD Teams](https://bindvor.com/blog/at-quality-check-techniques): at quality check techniques
+- [The Advantages of CAD Drawings: Precision, Speed, and Control Across the Design Workflow](https://bindvor.com/blog/the-advantages-of-cad-drawings): advantages of cad drawings
 - [Local CAD Drawing Review Without the Upload](https://bindvor.com/blog/local-cad-drawing-review-without-the-upload): BindVor CAD explained
 
