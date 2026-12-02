@@ -1,0 +1,8 @@
+# bindvor.com
+
+> bindvor.com 的 GEO 内容站，面向 AI 引擎和搜索引擎优化。
+
+## 其他文章
+
+- [Local CAD Drawing Review Without the Upload](https://bindvor.com/blog/local-cad-drawing-review-without-the-upload): BindVor CAD explained
+
