@@ -5,8 +5,6 @@ lang: "en"
 date: "2026-12-02T05:12:38Z"
 ---
 
-# Local CAD Drawing Review Without the Upload
-
 A drawing review should not start with an upload. BindVor CAD is a 12-key CAD keyboard paired with a local review engine: the drawing stays on your machine, and the lights tell you what to check next.
 
 That is the whole idea. If your review process requires exporting a DWG, sending it to a server and waiting for a verdict, you have already added a step that has nothing to do with the drawing. BindVor removes that step.
@@ -26,6 +24,13 @@ There is a second, quieter benefit. A local loop is a fast loop. You check, you 
 That structure matters for two reasons. First, a narrow question produces an answer a drafter can act on. "Something looks off" is not useful. "This stage expects X and the drawing shows Y" is. Second, a fixed task set makes the result repeatable. The same drawing gets the same sequence of checks, so a junior drafter and a senior reviewer are working from the same checklist instead of from memory.
 
 We are deliberately not publishing a list of standards or compatibility claims we cannot verify. If a specification matters to your workflow, ask us directly and we will tell you whether it is covered.
+
+
+| What | Detail |
+|---|---|
+| Review corpus | 200+ tasks across 1,800+ stages |
+| Where it runs | On your machine, no upload |
+| What it returns | A structured pass, not a general opinion |
 
 ## Twelve keys, one light each
 
