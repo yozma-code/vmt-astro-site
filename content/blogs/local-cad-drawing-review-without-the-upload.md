@@ -35,6 +35,18 @@ Brightness is part of the design, not an afterthought. In normal use the LEDs st
 
 Under the hood the board uses an **RP2040** with **2 MB of Flash**, and a **SH1106G OLED at 128×64** for the small amount of text the device needs to show. Those choices keep the interaction local and predictable: no screen full of menus, no dependency on a phone app to tell you what a light means.
 
+The hardware and review engine in one place:
+
+| Aspect | What ships |
+|---|---|
+| Keys | 12, each with its own RGB NeoPixel |
+| Normal brightness | At or below 60% |
+| Boot self-test brightness | 40%, walking the keys in sequence |
+| Controller | RP2040 with 2 MB Flash |
+| Display | SH1106G OLED, 128×64 |
+| Review engine | 202 tasks / 1,803 stages, running locally |
+| Drawings | Stay on your machine; no upload |
+
 ## Who this is for
 
 BindVor CAD is built for people who review CAD drawings repeatedly and would rather not send those drawings anywhere. A drafter working through a residential floor plan, a small studio checking a package before it goes to a client, or a team that wants the same checklist applied every time — those are the situations it fits.

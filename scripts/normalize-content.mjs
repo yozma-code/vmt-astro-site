@@ -15,6 +15,9 @@
  *   node scripts/normalize-content.mjs              # 只报告
  *   node scripts/normalize-content.mjs --write      # 应用机械修复
  *   node scripts/normalize-content.mjs --min-words 400
+ *   node scripts/normalize-content.mjs --strict     # CI 用：有问题退出 1，阻断构建
+ *
+ * 正文骨架（H2 / 表格 / FAQ / CTA）只检测不自动修 —— 机器硬写会制造新的指纹。
  */
 import fs from 'fs';
 import path from 'path';
@@ -22,6 +25,7 @@ import matter from 'gray-matter';
 
 const args = process.argv.slice(2);
 const WRITE = args.includes('--write');
+const STRICT = args.includes('--strict');
 const MIN_CHARS = Number((args.find((a) => a.startsWith('--min-words=')) || '').split('=')[1] || 400);
 const DIR = path.join(process.cwd(), process.env.CONTENT_DIR || 'content/blogs');
 
@@ -148,6 +152,21 @@ for (const it of items) {
   // 4) 正文过短
   if (it.chars < MIN_CHARS) p.push(`正文过短（${it.chars} 字符 < ${MIN_CHARS}）`);
 
+  // 4b) 正文骨架（docs/content-spec.md 第三节）——只检测，不自动修。
+  // 表格是 AI 引擎最爱引用的结构；FAQ/CTA 是转化与长尾问法的入口。
+  const h2Count = (it.body.match(/^##\s+\S/mg) || []).length;
+  const hasTable = /^\|.+\|\s*$/m.test(it.body);
+  const hasFAQ = /(^##\s+FAQ|^##\s+常见问题|^###\s+Q[\d.])/mi.test(it.body);
+  // CTA 两种形态都算：显式标题段，或正文末尾的产品页/联系页/相关文章链接。
+  // 后者是本站旧稿的实际写法（结尾 footer + Related links），不能误判为缺失。
+  const tail = it.body.slice(-600);
+  const hasCTA = /^##\s+(CTA|The short version|Next step|Get started|开始)/mi.test(it.body)
+    || /\[[^\]]+\]\(\/(b12|drill|contact|about|blog)\/?\)/i.test(tail);
+  if (h2Count < 3) p.push(`正文骨架：H2 只有 ${h2Count} 个（规范 ≥3）`);
+  if (!hasTable) p.push('正文骨架：缺表格（规范每篇 1 个，AI 引擎引用率最高）');
+  if (!hasFAQ) p.push('正文骨架：缺 FAQ 段');
+  if (!hasCTA) p.push('正文骨架：缺 CTA / 短结论段');
+
   // 5) 缺 lang
   if (!newData.lang) p.push('缺 lang 字段（会继承默认 en，中文稿会被标错）');
 
@@ -185,6 +204,15 @@ if (dup.length) {
 }
 
 console.log(`\n合计：${problems.length} 篇有元数据问题，${dup.length} 组同题重复`);
+
+// ── CI 闸门 ─────────────────────────────────────────────────────────────────
+// 默认报告模式永远 exit 0（方便本地看）；--strict 时任何问题都阻断，
+// 避免低质稿混过 build 被部署。注意 --write 的机械修复不会让本次 strict 通过：
+// 正文骨架与事实类问题必须人改完后重新跑。
+if (STRICT && (problems.length || dup.length)) {
+  console.error(`\n❌ 内容质量闸门未通过：${problems.length} 篇问题 + ${dup.length} 组同题重复。构建已阻断。`);
+  process.exit(1);
+}
 
 // ── 应用修复 ───────────────────────────────────────────────────────────────
 if (!WRITE) {

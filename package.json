@@ -7,11 +7,12 @@
   },
   "scripts": {
     "dev": "astro dev --host",
-    "build": "astro build && node scripts/gen-seo.mjs",
+    "build": "node scripts/normalize-content.mjs --strict && astro build && node scripts/gen-seo.mjs",
     "preview": "astro preview",
     "astro": "astro",
     "dev:cms": "ENABLE_TINA=1 tinacms dev -c \"astro dev --host\"",
-    "check": "node scripts/normalize-content.mjs"
+    "check": "node scripts/normalize-content.mjs",
+    "check:strict": "node scripts/normalize-content.mjs --strict"
   },
   "dependencies": {
     "@astrojs/node": "^11.1.9",
