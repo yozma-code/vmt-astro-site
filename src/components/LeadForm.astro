@@ -15,6 +15,8 @@
 interface Props {
   /** 页面位置标识，写进 source 字段，便于后端分渠道统计 */
   source?: string;
+  /** 来源文章 slug，写进 article_slug，供后端反查 geo_articles.id */
+  articleSlug?: string;
   /** 表单标题 */
   title?: string;
   /** 引导文案 */
@@ -27,6 +29,7 @@ interface Props {
 
 const {
   source = 'site-form',
+  articleSlug = '',
   title = 'Send a direct note',
   description = 'One message, read by the person who builds the thing. No list, no sequences.',
   placeholder = 'you@studio.com',
@@ -34,7 +37,7 @@ const {
 } = Astro.props;
 ---
 
-<section class="lead-form" data-source={source}>
+<section class="lead-form" data-source={source} data-article-slug={articleSlug}>
   <h2>{title}</h2>
   <p class="lede">{description}</p>
 
@@ -131,7 +134,7 @@ const {
   }
 </style>
 
-<script is:inline define:vars={{ componentSource: source }}>
+<script is:inline define:vars={{ componentSource: source, componentArticleSlug: articleSlug }}>
   (function () {
     // 每个组件实例只绑定自己那一个 form
     var section = document.querySelector('.lead-form[data-source="' + componentSource + '"]');
@@ -142,6 +145,17 @@ const {
 
     var endpointMeta = document.querySelector('meta[name="bv-lead-endpoint"]');
     var endpoint = endpointMeta ? endpointMeta.getAttribute('content') : '';
+
+    // 来源标记：不依赖第三方统计，直接从当前 URL 读取。
+    // utm 按 key=value 原样拼给后端；landing_code 取短链的 c 参数。
+    var params = new URLSearchParams(window.location.search);
+    var utmKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'];
+    var utm = utmKeys
+      .map(function (k) { var v = params.get(k); return v ? k + '=' + v : ''; })
+      .filter(Boolean)
+      .join('&')
+      .slice(0, 200);
+    var landingCode = (params.get('c') || '').slice(0, 64);
 
     // 邮件正则：与后端 publicLeadEmailRe 保持一致，前端只做快速反馈，真正校验在后端
     var EMAIL_RE = /^[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}$/;
@@ -186,6 +200,9 @@ const {
         email: email,
         name: email.split('@')[0],
         source: componentSource,
+        article_slug: componentArticleSlug,
+        utm: utm,
+        landing_code: landingCode,
         intent: intent || 'Direct note from site form',
         lang: (document.documentElement.lang || 'en').slice(0, 20),
         website: website
