@@ -75,4 +75,4 @@ They are the fixed, structured checks the local review engine applies to a drawi
 
 Keep the drawing local. Let a fixed checklist do the first pass. Use twelve keys and one light per key to move through the next step without breaking concentration. That is Bindvor CAD.
 
-If that matches how you work, the next step is to bring a real drawing and see what the review finds.
+If that matches how you work, [see how the B12 review step is set up](/b12/) and ask about your own drawings.

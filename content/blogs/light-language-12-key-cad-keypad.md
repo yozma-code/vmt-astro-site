@@ -60,9 +60,9 @@ We did not add a separate self-test mode. We made the ritual do the work. A boot
 
 This article explains the layers and the reasoning behind them. It does not contain the mapping data — which command lights which key, in which software, in what order.
 
-That data is the actual asset. Twelve LEDs can be copied in a week. The mapping across AutoCAD, SolidWorks, SketchUp and Revit takes a trained corpus and years of iteration, and it cannot be reverse-engineered from a photograph of the hardware.
+That data is the actual asset. Twelve LEDs can be copied in a week. The mapping across the CAD applications a studio actually uses takes a trained corpus and years of iteration, and it cannot be reverse-engineered from a photograph of the hardware.
 
-If you want to see how the layers behave on a real drawing, that is what the training build is for — see [the product page](/products/) for what ships first.
+If you want to see how the layers behave on a real drawing, that is what the training build is for — see [the B12 page](/b12/) for what ships first.
 
 ## FAQ
 
@@ -70,7 +70,7 @@ If you want to see how the layers behave on a real drawing, that is what the tra
 Because the pad is for commands, not typing. Twelve is enough for the high-frequency set once the device can guide the next step; more keys would push us back toward "smaller keyboard."
 
 **Can I remap the keys?**
-Yes. The pad ships with four CAD profiles and supports VIA, so key assignments, macros and layers are yours to change. The guiding sequence stays fixed.
+Yes. The pad ships with CAD profiles you can change and supports VIA, so key assignments, macros and layers are yours. The guiding sequence stays fixed.
 
 **Do the lights work in daylight?**
 That is why the verdict layer uses timing as well as color. Brightness tops out at 60% by default and can be turned down or off entirely if you work in a dark room.
