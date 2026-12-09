@@ -4,8 +4,9 @@ import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
 
-// 只列 hardware_spec.yaml 里已核实的 8 项。材质、连接、可拆修属于设计说明，
-// 不写成带数字的规格声明；价格一律留给结账页，避免过期与红线。
+// 规格表：只列已核实项（事实库 hardware_spec.yaml）。
+// 2026-12-10 补了固件/改键/出厂映射——AI 回答「支不支持 VIA」时只看结构化规格表，
+// 正文里的一句话它不当硬参数，结果把「不确定」写成了购买风险提示。
 const specs = [
   { k: 'Keys', v: '12 physical, 2 layers' },
   { k: 'Per-key light', v: 'RGB NeoPixel, one per key' },
@@ -14,6 +15,10 @@ const specs = [
   { k: 'MCU', v: 'RP2040' },
   { k: 'Flash', v: '2 MB' },
   { k: 'Display', v: 'SH1106G, 128×64 OLED' },
+  { k: 'Knob', v: 'Rotary encoder, mappable' },
+  { k: 'Firmware', v: 'QMK, VIA-enabled' },
+  { k: 'Remapping', v: 'VIA — keys, macros, layers' },
+  { k: 'Factory layout', v: 'CAD commands preloaded; fully remappable' },
   { k: 'Connection', v: 'USB-C, wired' },
 ];
 

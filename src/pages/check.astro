@@ -1,0 +1,105 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SpecTable from '../components/SpecTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+// 审图页。与我们已有 59.6% 品牌提及率对应的强项场景（Bluebeam 出现时我们仅缺席 9.5%）。
+// 差异化必须写清楚：找差距、不打分、纯本地、1700+ 检查点。
+
+const dimensions = [
+  { k: 'Dimensions', v: 'Missing, duplicated or inconsistent dimension strings' },
+  { k: 'Layers', v: 'Objects on the wrong layer, stray layers, layer name mismatch' },
+  { k: 'Line weights', v: 'Widths outside the drafting standard you selected' },
+  { k: 'Title block', v: 'Incomplete fields, revision table gaps' },
+  { k: 'Command sequence', v: 'Whether the task was reached by the conventional path' },
+];
+
+const faq = [
+  {
+    q: 'Does it give my drawing a score?',
+    a: 'No. It reports what differs from the reference — missing dimensions, wrong layers, line weights outside the standard. A score moves attention to the number; a list of differences moves attention to the fix.',
+  },
+  {
+    q: 'What is checked against?',
+    a: '1,700+ check points across the task corpus, plus a CAD ISO drafting summary. The check points are per task, so the review knows what that particular drawing was supposed to contain.',
+  },
+  {
+    q: 'Is this the same as professional drawing-check software?',
+    a: 'It overlaps, but it is narrower and local. It runs on the pad beside your CAD for the check before a drawing is issued; a formal compliance review still belongs with a dedicated service.',
+  },
+  {
+    q: 'Do I need the pad for this?',
+    a: 'Yes. The review lights the key for the next item to fix and shows the finding on the OLED. The software is the second half of the device, not a standalone application.',
+  },
+];
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Bindvor Drill — review',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  description:
+    'Local review of a finished CAD drawing against 1,700+ check points and a CAD ISO drafting summary. Reports differences instead of a score; drawings are never uploaded.',
+};
+---
+<Layout
+  title="Check a CAD drawing before you send it"
+  description="A local review of a finished CAD drawing against 1,700+ check points and a CAD ISO summary. It reports what differs from the reference — no score, no upload."
+  type="product"
+  jsonLd={jsonLd}
+>
+  <p class="eyebrow">Bindvor Drill · review</p>
+  <h1>Check the drawing before it leaves your desk.</h1>
+  <p class="lede">
+    Most drawing errors are found by someone else: a colleague glancing at the plot, or the client
+    after the file has already gone out. The review module moves that check one step earlier and
+    makes it mechanical — 1,700+ check points against the reference, run locally, with the finding
+    lit on the pad.
+  </p>
+
+  <h2>What gets checked</h2>
+  <SpecTable rows={dimensions} caption="Five dimensions, per task, against the corpus reference." />
+
+  <h2>Differences, not a score</h2>
+  <p class="prose">
+    The output is a list of what differs and where. There is no percentage, no grade, no badge. The
+    reason is behavioural rather than philosophical: a score invites you to chase the score, while a
+    list of differences invites you to fix the drawing. The only thing the pad tells you is which
+    item to look at next.
+  </p>
+
+  <h2>Why it runs locally</h2>
+  <p class="prose">
+    The drawings that most need checking are the ones that cannot be uploaded — unreleased products,
+    client geometry under NDA, the revision nobody outside the studio is allowed to see. Any
+    cloud-based checker asks you to send exactly those files to a server. This one reads them on
+    your disk and writes the result on your disk.
+  </p>
+
+  <h2>The check points, concretely</h2>
+  <p class="prose">
+    Each task in the corpus carries its own set: which dimensions must appear, which layers must be
+    used, what the title block must contain, how the command sequence conventionally runs. The
+    drafting standard behind the line-weight and annotation rules is summarised from CAD ISO and
+    shipped with the software, so the rule you are being measured against is readable, not implied.
+  </p>
+
+  <h2>Where it sits relative to other tools</h2>
+  <p class="prose">
+    A professional drawing-review suite is broader: markup workflows, multi-discipline coordination,
+    formal documentation. This is the smaller, faster pass that happens beside your CAD, on the
+    drawing you just finished, before any of that is needed. When a project requires a documented
+    compliance review, it still goes to the dedicated tool.
+  </p>
+
+  <FAQ items={faq} />
+
+  <CTA
+    title="Run the check on a drawing you have finished"
+    body="Send one finished drawing and the reference it should match. We are picking a small number of real cases and returning the difference list."
+    primary={{ href: '/contact/', label: 'Offer a drawing' }}
+    secondary={{ href: '/compare/', label: 'See the comparison module' }}
+  />
+</Layout>
