@@ -1,0 +1,28 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { ARTICLES } from '~/content/articles';
+const metadata = { title: 'Learn — BINDVOR', ignoreTitleTemplate: true };
+const guides = ARTICLES.filter((a) => !a.slug.startsWith('case-') && a.slug !== 'cad-case-library');
+const caseCount = ARTICLES.filter((a) => a.slug.startsWith('case-')).length;
+---
+<Layout metadata={metadata}>
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-16">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">Learn</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl">Short, practical guides — no fluff, no course upsell inside the articles.</p>
+    <a class="mt-6 block rounded-2xl border border-primary/40 bg-primary/5 p-6 hover:border-primary transition" href="/learn/cad-case-library">
+      <p class="font-mono text-xs uppercase tracking-widest text-primary">Case library</p>
+      <h2 class="mt-2 text-xl font-semibold text-gray-900 dark:text-white">Browse {caseCount} graded CAD tasks →</h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Real rubrics, phase breakdowns and command sequences from the BINDVOR corpus.</p>
+    </a>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {guides.map((a) => (
+        <a class="rounded-2xl border border-gray-200 dark:border-gray-800 p-6 hover:border-primary/60 transition" href={`/learn/${a.slug}`}>
+          <p class="font-mono text-xs uppercase tracking-widest text-primary">{a.kicker}</p>
+          <h2 class="mt-3 text-lg font-semibold text-gray-900 dark:text-white">{a.title}</h2>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{a.description}</p>
+          <p class="mt-3 text-xs text-gray-500 dark:text-gray-500">{a.date} · {a.readMin} min read</p>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,82 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { ARTICLES } from '~/content/articles';
+import StructuredData from '~/components/common/StructuredData.astro';
+export function getStaticPaths() {
+  return ARTICLES.map((a) => ({ params: { slug: a.slug }, props: { a } }));
+}
+const { a } = Astro.props as any;
+const metadata = { title: `${a.title} — BINDVOR`, ignoreTitleTemplate: true };
+// 只显示同领域的案例 + pillar + 索引，避免每页挂 200+ 条无关链接（薄内容风险）。
+const isCase = a.slug.startsWith('case-');
+const related = ARTICLES
+  .filter((x: any) => x.slug !== a.slug)
+  .filter((x: any) => {
+    if (x.slug === 'cad-drawing-check-complete-guide' || x.slug === 'cad-case-library') return true;
+    if (!isCase) return !x.slug.startsWith('case-');
+    return String(x.kicker || '').includes(String(a.kicker || '').split('·').pop()?.trim() || '___');
+  })
+  .slice(0, 8);
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: a.title,
+  description: a.description,
+  articleSection: a.kicker,
+  author: { '@type': 'Organization', name: 'BINDVOR' },
+  publisher: { '@type': 'Organization', name: 'BINDVOR', url: 'https://bindvor.com' },
+  mainEntityOfPage: `https://bindvor.com/learn/${a.slug}`,
+  image: 'https://bindvor.com/media/macropad-angle.jpg',
+};
+const datasetSchema = isCase ? {
+  '@context': 'https://schema.org',
+  '@type': 'Dataset',
+  name: a.title,
+  description: a.description,
+  creator: { '@type': 'Organization', name: 'BINDVOR', url: 'https://bindvor.com' },
+  url: `https://bindvor.com/learn/${a.slug}`,
+  isAccessibleForFree: true,
+  keywords: a.kicker,
+} : null;
+const breadcrumb = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: [
+    { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://bindvor.com/' },
+    { '@type': 'ListItem', position: 2, name: 'Learn', item: 'https://bindvor.com/learn' },
+    { '@type': 'ListItem', position: 3, name: a.title, item: `https://bindvor.com/learn/${a.slug}` },
+  ],
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={datasetSchema ? [articleSchema, datasetSchema, breadcrumb] : [articleSchema, breadcrumb]} />
+  <article class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/">Home</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/learn">Guides</a> <span class="mx-1">/</span>
+      <span>{a.title}</span>
+    </nav>
+    <p class="font-mono text-xs uppercase tracking-widest text-primary">{a.kicker}</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">{a.title}</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">{a.description}</p>
+    <p class="mt-2 text-xs text-gray-500 dark:text-gray-500">{a.date} · updated {a.updated} · {a.readMin} min read</p>
+    <div class="mt-8 prose dark:prose-invert max-w-none prose-headings:font-semibold" set:html={a.body} />
+    <div class="mt-10 rounded-2xl border border-gray-200 dark:border-gray-800 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">Check your own drawing</h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">Upload a sample DXF and see how the checker reports differences — no score, just what to fix.</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a class="bv-btn bv-btn-primary px-5 py-3" href="/demo">Try the checker</a>
+        <a class="bv-btn bv-btn-ghost px-5 py-3" href="/products/macropad">See the macropad</a>
+      </div>
+    </div>
+
+    <div class="mt-10">
+      <h2 class="text-sm font-semibold uppercase tracking-widest text-gray-500">Related guides</h2>
+      <ul class="mt-3 space-y-2">
+        {related.map((r: any) => (
+          <li><a class="text-primary hover:underline" href={`/learn/${r.slug}`}>{r.title}</a></li>
+        ))}
+      </ul>
+    </div>
+  </article>
+</Layout>

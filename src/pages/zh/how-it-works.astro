@@ -1,0 +1,67 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+const metadata = { title: 'How BINDVOR works — learn, practice, check, compare', ignoreTitleTemplate: true };
+const steps = [
+  {
+    n: '01', title: '学', img: '/media/tour/learn.png',
+    lead: '10+ 个精选项目、200+ 个任务。每个项目拆成从设置到出图的阶段。',
+    points: ['按项目/阶段/命令搜索', '开始前就能看到时长、阶段数与命令覆盖', '进度按课程记录，不按视频'],
+  },
+  {
+    n: '02', title: 'Practice', img: '/media/tour/stages.png',
+    lead: 'Every stage lists the commands it uses, so you know what to practice before you draw.',
+    points: ['阶段：设置、轴网、墙体、图块、填充、标注、文字、出图', '每阶段的命令数（如墙体 453 条）', '打开参考图，在你自己的 AutoCAD 里画'],
+  },
+  {
+    n: '03', title: '看键，不只看光标', img: '/media/tour/video.png',
+    lead: '阶段播放时，屏幕键盘高亮当前命令，实体键同步亮起。',
+    points: ['画布上显示当前命令（如 OFFSET，KEY 2）', '双层可见：绘图与修改', '暂停、回退、单阶段重看'],
+  },
+  {
+    n: '04', title: '审图', img: '/media/tour/check.png',
+    lead: '保存 DXF 上传，判卷器与专家参考图比对——只标差异，不打分。',
+    points: ['红圈标出缺失、偏移或错误的图元', '差异清单告诉你改什么', '逐图元按 2mm 容差检查'],
+  },
+  {
+    n: '05', title: '任意两张图对比', img: '/media/tour/compare.png',
+    lead: '有客户图纸或自己的标准图？两张都上传，我们只指出差异，绝不改你的文件。',
+    points: ['参考图 = 客户图纸或你的标准图', '你的图纸逐图元比对', '结果相对于你上传的参考图，不代表行业标准'],
+  },
+];
+---
+<Layout metadata={metadata}>
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-8">
+    <span class="inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">产品导览</span>
+    <h1 class="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">一个闭环：学、练、审。</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-3xl">BINDVOR 不是视频库。每个阶段都以一张可被检查的图纸收尾，并给出要改的清单。</p>
+  </section>
+
+  {steps.map((s, i) => (
+    <section class={`border-t border-gray-200 dark:border-gray-800`}>
+      <div class={`max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14 grid gap-8 lg:grid-cols-2 lg:items-center ${i % 2 ? 'lg:[&>figure]:order-first' : ''}`}>
+        <div>
+          <span class="font-mono text-xs tracking-widest text-primary">{s.n}</span>
+          <h2 class="mt-2 text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{s.title}</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">{s.lead}</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            {s.points.map((p) => <li>• {p}</li>)}
+          </ul>
+        </div>
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <img src={s.img} alt={s.title} class="w-full h-auto" loading={i === 0 ? 'eager' : 'lazy'} />
+        </figure>
+      </div>
+    </section>
+  ))}
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">用你自己的图纸试</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300">上传样例 DXF，读差异清单——免账号。</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/demo">试试判卷</a>
+        <a class="bv-btn bv-btn-ghost px-6 py-3" href="/products/macropad">看宏键盘</a>
+      </div>
+    </div>
+  </section>
+</Layout>

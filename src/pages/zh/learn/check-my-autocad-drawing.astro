@@ -1,0 +1,42 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+const metadata = { title: '如何检查你的 AutoCAD 图纸是否正确 — BINDVOR', ignoreTitleTemplate: true };
+---
+<Layout metadata={metadata}>
+  <article class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/zh/">首页</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/zh/learn">指南</a> <span class="mx-1">/</span>
+      <span>如何检查图纸</span>
+    </nav>
+    <p class="font-mono text-xs uppercase tracking-widest text-primary">指南 · 建筑制图</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">如何检查你的 AutoCAD 图纸是否正确</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">大多数错误不是画错了线，而是漏了线——而"看一遍"最不擅长发现缺失。</p>
+    <div class="mt-8 space-y-4 text-gray-600 dark:text-gray-300">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">1. 先有参考图，而不是凭记忆</h2>
+      <p>没有参考图，你是在拿自己的预期做校验——而那个预期正是错误的来源。用题目给的参考图、上一版已批准的图，或标准模板。</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">2. 逐图元比对</h2>
+      <p>对每个元素问四件事：有没有、在不在对的图层、尺寸对不对、位置对不对。</p>
+      <ul class="list-disc pl-5 space-y-1">
+        <li><b>存在</b>：墙、门窗、图块、标注、文字</li>
+        <li><b>图层</b>：填充在填充层、标注在标注层</li>
+        <li><b>几何</b>：长度、半径、角度在容差内</li>
+        <li><b>位置</b>：插入点与偏移</li>
+      </ul>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">3. 用容差，而不是"看着对"</h2>
+      <p>2mm 容差能抓住粗糙的捕捉误差，又不会把合理的构造差异误报。没有容差，要么漏小错，要么追噪声。</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">4. 把比对自动化</h2>
+      <p>导出 DXF，程序化与参考图比对，列出差异：缺哪些、哪些移动了、哪些图层不对。BINDVOR 的判卷器就是这么做的——只报差异，不打分。</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">5. 改完再审，再审后出图</h2>
+      <p>修改后重新跑一次比对。通过比对不等于"完美"，但它与参考图一致——这正是审图人会拿来对照的东西。</p>
+    </div>
+    <div class="mt-10 rounded-2xl border border-gray-200 dark:border-gray-800 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">检查你自己的图</h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">上传样例 DXF，看看判卷器如何报告差异——不打分，只说问题。</p>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a class="bv-btn bv-btn-primary px-5 py-3" href="/zh/demo">试试判卷</a>
+        <a class="bv-btn bv-btn-ghost px-5 py-3" href="/zh/products/macropad">看宏键盘</a>
+      </div>
+    </div>
+  </article>
+</Layout>

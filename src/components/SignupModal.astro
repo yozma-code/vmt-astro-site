@@ -1,0 +1,59 @@
+---
+import { langFromPath } from '~/i18n/ui';
+const lang = langFromPath(Astro.url.pathname);
+const t = lang === 'zh'
+  ? { title: '订阅并享首单优惠', sub: '留下邮箱，首单立减 $10，并获取三节样例课。', ph: 'you@studio.com', btn: '领取 $10', ok: '已登记！结账时使用折扣码', code: '$10 折扣码：FIRST10', close: '关闭' }
+  : { title: 'Get $10 off your first order', sub: 'Join the list: three sample lessons and a $10 code for your first purchase.', ph: 'you@studio.com', btn: 'Unlock $10 off', ok: 'You are on the list. Use this code at checkout:', code: 'FIRST10', close: 'Close' };
+---
+<div id="bv-signup" class="fixed inset-0 z-[60] hidden bg-black/60 backdrop-blur-sm items-center justify-center p-4">
+  <div class="w-full max-w-md rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 shadow-2xl">
+    <div class="flex items-start justify-between gap-4">
+      <div>
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white">{t.title}</h2>
+        <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{t.sub}</p>
+      </div>
+      <button id="bv-signup-x" type="button" aria-label="Close" class="text-gray-400 hover:text-gray-700 dark:hover:text-white">✕</button>
+    </div>
+    <form id="bv-signup-form" class="mt-5 flex flex-col gap-3">
+      <input id="bv-signup-email" type="email" required placeholder={t.ph}
+             class="w-full rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-950 px-4 py-3 text-sm text-gray-900 dark:text-white" />
+      <button class="bv-btn bv-btn-primary px-5 py-3" type="submit">{t.btn}</button>
+    </form>
+    <p id="bv-signup-msg" class="mt-4 hidden text-sm text-green-500"></p>
+    <button id="bv-signup-skip" type="button" class="mt-3 text-xs text-gray-400 hover:underline">{t.close}</button>
+  </div>
+</div>
+
+<script define:vars={{ t }}>
+  (function () {
+    var KEY = 'bv_signup_seen';
+    var el = document.getElementById('bv-signup');
+    if (!el || localStorage.getItem(KEY)) return;
+    function open() { el.classList.remove('hidden'); el.classList.add('flex'); }
+    function close() { el.classList.add('hidden'); el.classList.remove('flex'); localStorage.setItem(KEY, '1'); }
+    document.getElementById('bv-signup-x').addEventListener('click', close);
+    document.getElementById('bv-signup-skip').addEventListener('click', close);
+    el.addEventListener('click', function (e) { if (e.target === el) close(); });
+    setTimeout(open, 7000);
+    document.getElementById('bv-signup-form').addEventListener('submit', async function (e) {
+      e.preventDefault();
+      var email = document.getElementById('bv-signup-email').value.trim();
+      var msg = document.getElementById('bv-signup-msg');
+      try {
+        var r = await fetch('https://app.bindvor.com/api/v1/lead', {
+          method: 'POST', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ email: email, source: 'popup', lang: document.documentElement.lang })
+        });
+        if (!r.ok) throw new Error('bad');
+        var d = await r.json();
+        msg.textContent = t.ok + ' ' + t.code + ' ' + d.code;
+        msg.classList.remove('hidden');
+        localStorage.setItem(KEY, '1');
+        setTimeout(close, 4000);
+      } catch (err) {
+        msg.textContent = 'Network error, try again.';
+        msg.classList.remove('hidden');
+      }
+    });
+  })();
+</script>

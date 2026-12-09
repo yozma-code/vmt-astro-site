@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 240" width="880" height="240">
+  <defs>
+    <linearGradient id="bz" gradientUnits="userSpaceOnUse" x1="20" y1="0" x2="850" y2="0">
+      <stop offset="0" stop-color="#d8f6ff"/>
+      <stop offset="0.5" stop-color="#7fe6ff"/>
+      <stop offset="1" stop-color="#3b8dff"/>
+    </linearGradient>
+  </defs>
+  <g fill="none" stroke="url(#bz)" stroke-width="24" stroke-linejoin="miter" stroke-linecap="butt">
+    <!-- B：切角碗 -->
+    <path d="M24 60 V200"/>
+    <path d="M24 60 H66 L90 84 V106 L66 130 H24"/>
+    <path d="M24 130 H70 L96 154 V176 L70 200 H24"/>
+    <!-- I -->
+    <path d="M150 60 V200"/>
+    <!-- N -->
+    <path d="M190 200 V60 L296 200 V60"/>
+    <!-- D：八边形碗 -->
+    <path d="M330 60 V200 H372 L420 152 V108 L372 60 Z"/>
+    <!-- V -->
+    <path d="M460 60 L512 200 L564 60"/>
+    <!-- O：八边形 -->
+    <path d="M616 60 H664 L704 100 V160 L664 200 H616 L576 160 V100 Z"/>
+    <!-- R -->
+    <path d="M740 60 V200"/>
+    <path d="M740 60 H788 L812 84 V106 L788 130 H740"/>
+    <path d="M788 130 L830 200"/>
+  </g>
+</svg>

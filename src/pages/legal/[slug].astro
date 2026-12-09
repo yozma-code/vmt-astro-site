@@ -1,0 +1,15 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import { LEGAL } from '~/content/legal';
+export function getStaticPaths() {
+  return Object.entries(LEGAL).map(([slug, doc]) => ({ params: { slug }, props: { doc } }));
+}
+const { doc } = Astro.props as any;
+const metadata = { title: `${doc.title} — BINDVOR`, ignoreTitleTemplate: true };
+---
+<Layout metadata={metadata}>
+  <article class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+    <h1 class="text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">{doc.title}</h1>
+    <div class="mt-8 space-y-4 text-gray-600 dark:text-gray-300 [&_h2]:mt-8 [&_h2]:text-xl [&_h2]:font-semibold [&_h2]:text-gray-900 dark:[&_h2]:text-white" set:html={doc.html} />
+  </article>
+</Layout>

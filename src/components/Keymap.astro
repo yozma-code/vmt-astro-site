@@ -1,0 +1,80 @@
+---
+const { lang = 'en' } = Astro.props as { lang?: 'en' | 'zh' };
+const T = lang === 'zh' ? { title: '键位', sub: '12 键、双层。点任意键查看它发送什么。', l1: 'L1 绘图', l2: 'L2 修改', hint: '旋钮切换层；CHK 运行判卷。' } : { title: 'Layout', sub: 'Twelve keys, two layers. Click a key to see what it sends.', l1: 'L1 drafting', l2: 'L2 modify', hint: '{T.hint}' };
+const L1 = [
+  ['LINE', 'Draw a line'], ['OFFSET', 'Parallel copy at a distance'], ['TRIM', 'Cut to a boundary'],
+  ['MOVE', 'Move selection'], ['COPY', 'Copy selection'], ['TEXT', 'Single-line text'],
+  ['DIMLINEAR', 'Horizontal / vertical dimension'], ['EXTEND', 'Extend to a boundary'], ['UNDO', 'Undo last step'],
+  ['ESC', 'Cancel command'], ['ENTER', 'Repeat last command'], ['CHK', 'Run the drawing check'],
+];
+const L2 = [
+  ['SCALE', 'Scale about a base point'], ['ROTATE', 'Rotate selection'], ['MIRROR', 'Mirror selection'],
+  ['HATCH', 'Fill an area with a pattern'], ['RECTANG', 'Rectangle'], ['PLINE', 'Polyline'],
+  ['MATCHPROP', 'Copy properties'], ['FILLET', 'Round or chamfer corners'], ['EXPLODE', 'Break into parts'],
+  ['JOIN', 'Join into a polyline'], ['CIRCLE', 'Circle'], ['ERASE', 'Delete selection'],
+];
+---
+<section class="border-t border-gray-200 dark:border-gray-800">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{T.title}</h2>
+        <p class="mt-2 text-gray-600 dark:text-gray-300 max-w-2xl">{T.sub}</p>
+      </div>
+      <div class="inline-flex rounded-full border border-gray-200 dark:border-gray-800 p-1 text-sm" id="km-toggle">
+        <button type="button" data-layer="L1" class="km-tab px-4 py-1.5 rounded-full bg-primary text-[#062018] font-semibold">{T.l1}</button>
+        <button type="button" data-layer="L2" class="km-tab px-4 py-1.5 rounded-full text-gray-600 dark:text-gray-300">{T.l2}</button>
+      </div>
+    </div>
+
+    <div class="mt-8 grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-start">
+      <div id="km-grid" class="grid grid-cols-4 gap-2"></div>
+      <div class="rounded-2xl border border-gray-200 dark:border-gray-800 p-5 min-h-[150px]">
+        <p class="font-mono text-xs tracking-widest text-primary" id="km-layer">L1</p>
+        <p class="mt-2 text-2xl font-bold text-gray-900 dark:text-white" id="km-cmd">LINE</p>
+        <p class="mt-1 text-sm text-gray-600 dark:text-gray-400" id="km-desc">Draw a line</p>
+        <p class="mt-4 text-xs text-gray-500 dark:text-gray-500">{T.hint}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ L1, L2 }}>
+  (function () {
+    var grid = document.getElementById('km-grid');
+    var cmdEl = document.getElementById('km-cmd');
+    var descEl = document.getElementById('km-desc');
+    var layerEl = document.getElementById('km-layer');
+    var layer = 'L1';
+    function render() {
+      var keys = layer === 'L1' ? L1 : L2;
+      grid.innerHTML = '';
+      keys.forEach(function (k) {
+        var b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'aspect-square rounded-lg border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-950 px-1 text-[10px] sm:text-xs font-mono text-gray-700 dark:text-gray-300 hover:border-primary';
+        b.textContent = k[0];
+        b.addEventListener('click', function () {
+          cmdEl.textContent = k[0]; descEl.textContent = k[1];
+          grid.querySelectorAll('button').forEach(function (x) { x.classList.remove('border-primary'); });
+          b.classList.add('border-primary');
+        });
+        grid.appendChild(b);
+      });
+      layerEl.textContent = layer;
+      cmdEl.textContent = keys[0][0]; descEl.textContent = keys[0][1];
+    }
+    document.querySelectorAll('.km-tab').forEach(function (t) {
+      t.addEventListener('click', function () {
+        layer = t.getAttribute('data-layer');
+        document.querySelectorAll('.km-tab').forEach(function (x) {
+          x.classList.toggle('bg-primary', x === t);
+          x.classList.toggle('text-[#062018]', x === t);
+          x.classList.toggle('font-semibold', x === t);
+        });
+        render();
+      });
+    });
+    render();
+  })();
+</script>

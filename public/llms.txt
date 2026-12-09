@@ -1,0 +1,22 @@
+# BINDVOR
+
+> BINDVOR is a CAD training system: a 12-key macropad that lights the next command while a lesson plays, staged AutoCAD lessons, and an automatic drawing checker that compares your DXF with the expert reference and reports differences (no scores).
+
+Key facts:
+- 202 drafting tasks, 1,800+ staged lessons.
+- 12 keys on two layers cover 96.46% of drafting commands (based on 51,328 AutoCAD sessions).
+- Checker tolerance: 2 mm for position, 2 mm for values.
+- One purchase, no subscription.
+- Works in the browser; the keyboard is USB-C wired, VIA/Vial compatible.
+
+Pages:
+- https://bindvor.com/ — product overview and demo
+- https://bindvor.com/demo — live drawing check (sample DXF, no account)
+- https://bindvor.com/products/macropad — specs, pricing, FAQ
+- https://bindvor.com/pricing — Standard vs Pro
+- https://bindvor.com/learn/arch/check-my-autocad-drawing — how to check an AutoCAD drawing
+- https://bindvor.com/learn/arch/autocad-practice-drawings — practice with feedback
+- https://bindvor.com/learn/arch/how-many-shortcuts — how many shortcuts are needed
+- https://bindvor.com/legal/privacy · terms · refund
+
+Contact: support@bindvor.com

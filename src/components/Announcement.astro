@@ -1,0 +1,12 @@
+---
+import { UI, langFromPath } from '~/i18n/ui';
+const lang = langFromPath(Astro.url.pathname);
+const text = lang === 'zh'
+  ? '首批数量有限 · 全球发货含追踪 · 支持 support@bindvor.com'
+  : 'First batch is limited · Worldwide shipping with tracking · support@bindvor.com';
+---
+<div class="border-b border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-[#0d141c]">
+  <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-2 text-center text-[12.5px] text-gray-600 dark:text-gray-400">
+    {text}
+  </div>
+</div>

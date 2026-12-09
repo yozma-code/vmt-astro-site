@@ -1,0 +1,33 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+const metadata = { title: 'AutoCAD 练习图（以及怎么知道画对了）— BINDVOR', ignoreTitleTemplate: true };
+---
+<Layout metadata={metadata}>
+  <article class="max-w-3xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/zh/">首页</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/zh/learn">指南</a> <span class="mx-1">/</span>
+      <span>练习图</span>
+    </nav>
+    <p class="font-mono text-xs uppercase tracking-widest text-primary">指南 · 练习</p>
+    <h1 class="mt-3 text-3xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">AutoCAD 练习图（以及怎么知道画对了）</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">练习会让动作固化；没有反馈，固化的是错误。</p>
+    <div class="mt-8 space-y-4 text-gray-600 dark:text-gray-300">
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">选只练一个技能的图</h2>
+      <p>第一天就画整套平面图只会练到"混乱"。先练一段墙，再练门窗，再练图块，再练标注——每张图只要求一件事做对。</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">参考图要一直开着</h2>
+      <p>对着参考图画，而不是凭记忆。记忆检查放到后面；先把"命令→线"的映射建立起来。</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">要检查，不要评分</h2>
+      <p>"72 分"什么都说明不了；"北墙短了 14mm、门图块在错的图层"才是可执行的反馈。</p>
+      <h2 class="text-xl font-semibold text-gray-900 dark:text-white">同一张图画两遍</h2>
+      <p>第二遍不看视频，是命令真正变成你自己的地方。画不出来就重看那个阶段，而不是整节课。</p>
+    </div>
+    <div class="mt-10 rounded-2xl border border-gray-200 dark:border-gray-800 p-6">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">看看 BINDVOR 怎么组织练习</h2>
+      <div class="mt-4 flex flex-wrap gap-3">
+        <a class="bv-btn bv-btn-primary px-5 py-3" href="/zh/products/macropad">看宏键盘</a>
+        <a class="bv-btn bv-btn-ghost px-5 py-3" href="/zh/demo">试试判卷</a>
+      </div>
+    </div>
+  </article>
+</Layout>

@@ -1,30 +1,3 @@
-# build output
-dist/
-
-# generated types
-.astro/
-
-# dependencies
 node_modules/
-
-# logs
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-
-# environment variables
-.env
-.env.production
-
-# macOS-specific files
-.DS_Store
-
-# jetbrains setting folder
-.idea/
-
-# 旧品牌内容归档（VMT 测试稿，不进仓库）
-_archive/
-
-# drafts: 未定稿，不进版本库（发布时移到 content/blogs/）
-content/drafts/
+dist/
+.astro/

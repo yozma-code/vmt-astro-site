@@ -1,0 +1,239 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Keymap from '~/components/Keymap.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const SHOP = 'https://shop.bindvor.com'; // 正式店铺域名（结账走 cart permalink）
+const VAR_STANDARD = '45634101575758';
+const qa: [string, string][] = [
+  ['Do I need AutoCAD?', '是. BINDVOR trains AutoCAD drafting workflows; you need AutoCAD 2021 or newer on Windows.'],
+  ['Does it work without the keyboard?', 'The course and checker run in a browser. The keyboard adds the light-up hints and the hands-on layer.'],
+  ['Do I need to install anything?', '否. Open the web app, activate with your license code, and start.'],
+  ['Is this a subscription?', '否. One purchase includes the hardware and course access.'],
+  ['What if my keyboard breaks?', '12 个月保修. We replace it and move your license at no cost.'],
+  ['Can I use it for SolidWorks or SketchUp?', '否t yet. BINDVOR is built for AutoCAD drafting today.'],
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': '常见问题Page',
+  mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const productSchema = {
+  '@context': 'https://schema.org', '@type': 'Product', name: 'BINDVOR — CAD Training 宏键盘',
+  description: '12-key macropad with staged AutoCAD lessons and an automatic drawing checker.',
+  brand: { '@type': 'Brand', name: 'BINDVOR' }, sku: 'BINDVOR-MACROPAD',
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: '119', highPrice: '149', availability: 'https://schema.org/PreOrder' },
+};
+const metadata = { title: 'BINDVOR 宏键盘 — keyboard, lessons, drawing checker', ignoreTitleTemplate: true };
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[productSchema, faqSchema]} />
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-10 text-sm text-gray-500 dark:text-gray-400">
+    <a class="hover:text-primary" href="/products">产品</a> <span class="mx-1">/</span> <span>宏键盘</span>
+  </section>
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-6 pb-8 grid gap-8 lg:grid-cols-2 lg:items-center">
+    <div>
+      <span class="inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">硬件 + 课程 + 判卷</span>
+      <h1 class="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">BINDVOR 宏键盘</h1>
+      <p class="mt-3 text-lg text-gray-600 dark:text-gray-300">12 个机械键、双层、一个旋钮——背后是完整课程库。</p>
+    </div>
+    <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+      <img src="/media/macropad-angle.jpg" alt="BINDVOR macropad, three-quarter view" class="w-full h-auto" loading="eager" />
+    </figure>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pb-10">
+    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 max-w-xl">
+      <span class="text-xs font-semibold uppercase tracking-widest text-gray-500">单一版本</span>
+      <div class="mt-2 text-4xl font-bold text-gray-900 dark:text-white">$119 <span class="text-sm font-normal text-gray-500">一次性</span></div>
+      <ul class="mt-5 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+        <li>• 12 键宏键盘 + 旋钮</li>
+        <li>• 完整课程库（200+ 任务）</li>
+        <li>• 自动判卷</li>
+        <li>• 12 个月保修</li>
+      </ul>
+      <a class="bv-btn bv-btn-primary mt-6 px-5 py-3 text-center" href={`${SHOP}/cart/${VAR_STANDARD}:1`}>立即购买 — $119</a>
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">首批数量有限。全球发货含追踪，进口关税可能由买家承担。</p>
+  </section>
+
+
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">图集</h2>
+      <div class="mt-6 grid gap-5 lg:grid-cols-[1.8fr_1fr]">
+        <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <img id="galleryMain" src="/media/macropad-angle.jpg" alt="BINDVOR macropad" class="w-full h-[380px] object-cover" loading="eager" />
+        </div>
+        <div class="grid grid-cols-4 lg:grid-cols-2 gap-3" id="galleryThumbs">
+          <button type="button" class="overflow-hidden rounded-xl border-2 border-primary" data-src="/media/macropad-angle.jpg"><img src="/media/macropad-angle.jpg" alt="" class="h-20 w-full object-cover" /></button>
+          <button type="button" class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-src="/media/macropad-glow.jpg"><img src="/media/macropad-glow.jpg" alt="" class="h-20 w-full object-cover" /></button>
+          <button type="button" class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-src="/media/macropad-poster.jpg"><img src="/media/macropad-poster.jpg" alt="" class="h-20 w-full object-cover" /></button>
+          <button type="button" class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-src="/media/macropad-glowing-poster.jpg"><img src="/media/macropad-glowing-poster.jpg" alt="" class="h-20 w-full object-cover" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">实拍</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <img src="/media/macropad-glow.jpg" alt="BINDVOR macropad with RGB underglow" class="w-full h-auto" loading="lazy" />
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <video class="w-full h-auto bg-black" autoplay muted loop playsinline controls preload="metadata" poster="/media/macropad-poster.jpg">
+            <source src="/media/macropad-pressed.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <video class="w-full h-auto bg-black" autoplay muted loop playsinline controls preload="metadata" poster="/media/macropad-glowing-poster.jpg">
+            <source src="/media/macropad-glowing.mp4" type="video/mp4" />
+          </video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <Keymap lang="zh" />
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">设计说明</h2>
+      <div class="mt-4 grid gap-6 md:grid-cols-3 text-sm text-gray-600 dark:text-gray-400">
+        <p><b class="text-gray-900 dark:text-white">为什么 12 键。</b>真实的 AutoCAD 会话由十来个命令主导，其余放进第二层、按一下旋钮即可——键越少，误按越少。</p>
+        <p><b class="text-gray-900 dark:text-white">为什么双层。</b>绘图与编辑是两种思维模式。用物理层把它们分开，旋钮环告诉你在哪一层。</p>
+        <p><b class="text-gray-900 dark:text-white">灯为什么重要。</b>下一颗键下的 LED 就是教学通道：眼睛看到命令，手按下它。整个闭环就在这一下。</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-black">
+          <video class="w-full h-auto" autoplay muted loop playsinline controls preload="metadata" poster="/media/macropad-glowing-poster.jpg">
+            <source src="/media/macropad-glowing.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">灯效</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">12 颗键独立发光。课程播放时，就是键下的 LED 提示你下一步该按哪个键。</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• 单键高亮下一步命令</li>
+            <li>• 旋钮环指示 L1/L2 层</li>
+            <li>• 审图结果：一致为绿，有差异为黄</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">包装清单</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {[['宏键盘', 'USB-C 即插即用，开放固件（兼容 VIA/Vial）。'], ['License card', '课程库与判卷器的授权码。'], ['Quick-reference', '12 键与双层的印刷速查卡。']].map(([t, d]) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-5">
+            <h3 class="font-semibold text-gray-900 dark:text-white">{t}</h3>
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14 grid gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">物流与退换</h2>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <li>• 全球发货含追踪，首批从中国发出。</li>
+          <li>• 通常 7–15 个工作日送达，进口关税由买家承担。</li>
+          <li>• 30 天内、包装完好未损坏可退。</li>
+          <li>• 12 个月保修; replacement units ship with a new device code.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">你需要什么</h2>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <li>• Windows 上的 AutoCAD 2021 或更新版本（判卷读取 DXF）。</li>
+          <li>• 一个 USB-C 口，免驱安装。</li>
+          <li>• 用于课程的浏览器（Chrome / Edge / Safari / Firefox）。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">对比</h2>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-gray-500 dark:text-gray-400">
+              <th class="py-3 pr-4 font-medium"></th>
+              <th class="py-3 px-4 font-medium">视频课</th>
+              <th class="py-3 px-4 font-medium">宏键盘 alone</th>
+              <th class="py-3 px-4 font-semibold text-primary">BINDVOR</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
+            {[['教命令', '是', '否', '是'], ['上手快捷键', '否', '是', '是'], ['检查你的图', '否', '否', '是'], ['告诉你改哪里', '否', '否', '是'], ['订阅', '通常', '否', '否']].map(([label, a, b, c]) => (
+              <tr>
+                <td class="py-3 pr-4 font-medium text-gray-900 dark:text-white">{label}</td>
+                <td class="py-3 px-4">{a}</td>
+                <td class="py-3 px-4">{b}</td>
+                <td class="py-3 px-4 font-semibold">{c}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">常见问题</h2>
+      <div class="mt-6 divide-y divide-gray-200 dark:divide-gray-800">
+        {qa.map(([q, a]) => (
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">{q}</summary>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">还没准备好购买？</h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-300">Leave your email and we'll send three sample lessons and a launch discount.</p>
+      <form class="mt-6 flex flex-wrap gap-3 max-w-xl" method="post" action="https://shop.bindvor.com/contact#newsletter">
+        <input class="flex-1 min-w-[240px] rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-gray-900 dark:text-white" type="email" name="email" placeholder="you@studio.com" required />
+        <button class="bv-btn bv-btn-primary px-5 py-3" type="submit">Join the list</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const main = document.getElementById('galleryMain');
+  const thumbs = document.getElementById('galleryThumbs');
+  if (main && thumbs) {
+    thumbs.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      const src = btn.getAttribute('data-src');
+      if (!src) return;
+      main.src = src;
+      thumbs.querySelectorAll('button').forEach((b) => {
+        b.classList.toggle('border-primary', b === btn);
+        b.classList.toggle('border-2', b === btn);
+        b.classList.toggle('border-gray-200', b !== btn);
+        b.classList.toggle('dark:border-gray-800', b !== btn);
+      });
+    });
+  }
+</script>

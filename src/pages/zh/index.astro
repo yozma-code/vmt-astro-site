@@ -1,0 +1,163 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: [
+    ['BINDVOR 到底是什么？', '一套 12 键宏键盘、分阶段 AutoCAD 课程库，以及自动判卷器。一次买断，无订阅。'],
+    ['需要 AutoCAD 吗？', '需要，Windows 上的 AutoCAD 2021 或更新版本。判卷器读取 DXF 文件。'],
+    ['没有键盘能用吗？', '课程与判卷在浏览器里运行；键盘提供亮键提示与手感层。'],
+    ['键盘坏了怎么办？', '保修期内免费换新，并把授权无损迁移到新设备。'],
+    ['买之前能试用吗？', '可以。演示页可上传样例图，直接看判卷结果。']
+  ].map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+
+const metadata = { title: 'BINDVOR — 手不离键，学 CAD', ignoreTitleTemplate: true };
+const siteSchema = {
+  '@context': 'https://schema.org', '@type': 'WebSite', name: 'BINDVOR', url: 'https://bindvor.com', inLanguage: 'zh-CN',
+};
+const sd = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: 'BINDVOR',
+  url: 'https://bindvor.com',
+  email: 'support@bindvor.com',
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[sd, siteSchema, faqSchema]} />
+
+  <!-- Hero -->
+  <section class="relative overflow-hidden">
+    <video class="absolute inset-0 h-full w-full object-cover opacity-35" autoplay muted loop playsinline preload="metadata" poster="/media/macropad-glowing-poster.jpg" aria-hidden="true">
+      <source src="/media/macropad-glowing.mp4" type="video/mp4" />
+    </video>
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0b1016] via-[#0b1016]/90 to-[#0b1016]/30 dark:from-[#0b1016] dark:via-[#0b1016]/90 dark:to-transparent"></div>
+    <div class="absolute inset-0 pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-40 left-1/2 -translate-x-1/2 w-[900px] h-[520px] rounded-full blur-3xl opacity-20 bg-primary"></div>
+    </div>
+    <div class="relative max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-16 pb-10 md:pt-24 md:pb-14">
+      <div class="max-w-3xl">
+        <span class="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">
+          CAD 训练系统 · 围绕真实图纸
+        </span>
+        <h1 class="mt-5 text-4xl md:text-6xl font-bold tracking-tight text-gray-900 dark:text-white">
+          手不离键，<span class="text-primary">学 CAD</span>。
+        </h1>
+        <p class="mt-5 text-lg md:text-xl text-gray-600 dark:text-gray-300">
+          视频播到哪一步，键盘就亮哪一颗。你保存图纸后， BINDVOR compares it
+          entity by entity with the expert reference and marks the differences — no scores, just what to fix.
+        </p>
+        <div class="mt-8 flex flex-wrap gap-3">
+          <a class="bv-btn bv-btn-primary px-5 py-3" href="/demo">试试判卷</a>
+          <a class="bv-btn bv-btn-ghost px-5 py-3" href="/products/macropad">购买宏键盘</a>
+        </div>
+        <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">200+ 个制图任务 · 1,800+ 阶段切片 · 浏览器直接使用</p>
+      </div>
+
+      <!-- demo frame -->
+      <div class="mt-10 rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 shadow-xl overflow-hidden">
+        <div class="flex items-center gap-2 border-b border-gray-200 dark:border-gray-800 px-4 py-2.5 text-xs text-gray-400">
+          <span class="h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+          <span class="h-2.5 w-2.5 rounded-full bg-gray-300 dark:bg-gray-700"></span>
+          <span class="ml-2 font-mono">bindvor.com/demo</span>
+        </div>
+        <div class="relative aspect-video grid place-items-center text-center px-6">
+          <div>
+            <p class="font-mono text-xs tracking-widest text-primary">实时判卷</p>
+            <p class="mt-2 text-xl md:text-2xl font-semibold text-gray-900 dark:text-white">上传图纸，看看哪里不对。</p>
+            <p class="mt-1 text-sm text-gray-500 dark:text-gray-400">判卷器以 2mm 容差把你的 DXF 与参考图比对。</p>
+            <a class="bv-btn bv-btn-primary mt-5 px-5 py-3" href="/demo">打开演示</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Loop -->
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 md:py-20">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">大多数课程缺的那一环</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-2xl">看是认识，画是执行，审才是闭环。</p>
+      <p class="mt-3"><a class="text-primary underline" href="/how-it-works">查看完整产品导览 →</a></p>
+      <div class="mt-8 grid gap-4 md:grid-cols-3">
+        {[
+          ['01', '看——键会亮', '阶段播放时，对应键位亮起，屏幕键盘图同步高亮。'],
+          ['02', '画——在你自己的 AutoCAD 里', '打开参考图按自己的节奏画。双层键位覆盖 96% 制图命令。'],
+          ['03', '审——只给差异，不给分数', "保存后，红圈标出缺失、偏移或错误。改完再传。"],
+        ].map(([n, t, d]) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-5">
+            <span class="font-mono text-xs text-primary">{n}</span>
+            <h3 class="mt-2 font-semibold text-gray-900 dark:text-white">{t}</h3>
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{d}</p>
+          </div>
+        ))}
+      </div>
+      <div class="mt-10 grid grid-cols-2 gap-3 md:grid-cols-4">
+        {[['202', '制图任务'], ['1,800+', '阶段切片'], ['96.46%', '命令覆盖'], ['0', '分数或评级']].map(([b, s]) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-4">
+            <div class="text-2xl font-bold text-gray-900 dark:text-white">{b}</div>
+            <div class="text-xs text-gray-500 dark:text-gray-400">{s}</div>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Facts not grades -->
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 md:py-20 grid gap-10 md:grid-cols-2 md:items-center">
+      <div>
+        <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">只讲事实，不打分</h2>
+        <p class="mt-4 text-gray-600 dark:text-gray-300">大多数工具给你一个百分数。它没法告诉你哪面墙缺了。</p>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">BINDVOR 报告差异：这个标注缺失、这个图块偏了 14mm、这个填充图层不对。轻重由你判断。</p>
+      </div>
+      <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 font-mono text-sm text-gray-800 dark:text-gray-200">
+        <div class="text-xs tracking-widest text-gray-400">输出示例</div>
+        <p class="mt-3">缺失 · 标注 324.0 @(705.59, 863.86)</p>
+        <p class="mt-1">偏移 · 14.2 mm · 图块 门</p>
+        <p class="mt-1">图层错误 · 填充 → 0</p>
+        <p class="mt-4 text-xs text-gray-500 dark:text-gray-400 font-sans">没有分数，没有百分比，只有差异。</p>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 md:py-20">
+      <div class="flex flex-wrap items-end justify-between gap-6">
+        <div>
+          <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">一个价格，$119。</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-xl">含宏键盘、完整课程库与判卷器。无订阅、无按席位收费。</p>
+        </div>
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/products/macropad">查看包含内容</a>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 md:py-20">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">常见问题</h2>
+      <div class="mt-6 divide-y divide-gray-200 dark:divide-gray-800">
+        {[['BINDVOR 到底是什么？', '一套 12 键宏键盘、分阶段 AutoCAD 课程库，以及自动判卷器。一次买断，无订阅。'], ['需要 AutoCAD 吗？', '需要，Windows 上的 AutoCAD 2021 或更新版本。判卷器读取 DXF 文件。'], ['没有键盘能用吗？', '课程与判卷在浏览器里运行；键盘提供亮键提示与手感层。'], ['键盘坏了怎么办？', '保修期内免费换新，并把授权无损迁移到新设备。'], ['买之前能试用吗？', '可以。演示页可上传样例图，直接看判卷结果。']].map(([q, a]) => (
+          <details class="group py-4"><summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">{q}</summary><p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{a}</p></details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Waitlist -->
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 md:py-20">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">加入发布名单</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-2xl">首批数量有限。留下邮箱，我们会发三节样例课与发布折扣。</p>
+      <form class="mt-6 flex flex-wrap gap-3 max-w-xl" method="post" action="https://shop.bindvor.com/contact#newsletter">
+        <input class="flex-1 min-w-[240px] rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-gray-900 dark:text-white" type="email" name="email" placeholder="you@studio.com" required />
+        <button class="bv-btn bv-btn-primary px-5 py-3" type="submit">加入名单</button>
+      </form>
+      <p class="mt-3 text-xs text-gray-500 dark:text-gray-400">No spam. One email at launch, then only updates you opt into.</p>
+    </div>
+  </section>
+</Layout>

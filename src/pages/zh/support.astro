@@ -1,0 +1,63 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+const metadata = { title: '支持 — BINDVOR', ignoreTitleTemplate: true };
+const qa: [string, string][] = [
+  ["提示「设备码不匹配」", "Use the device code on the keyboard sticker (or read it with the WebHID button on the activation page). One transfer per year; support can reset it for a replacement."],
+  ['页面总跳回激活页', '会话过期（30 天）或授权已迁到别的浏览器。用授权码与设备码重新激活。'],
+  ['换电脑后进度没了', '进度按浏览器保存。授权跟随你，历史不跟随。'],
+  ['视频卡顿', '刷新一次；视频走全球 CDN。仍卡请告知所在地区。'],
+  ["提示「图元太少」", '确认保存的是含真实图形的 DXF，而不是空图或只有模板。'],
+  ['键盘坏了', '邮件提供授权码与照片。我们解除设备绑定、发放临时网页授权，并在保修内寄出替换机。'],
+];
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[faqSchema]} />
+  <section class="max-w-4xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-16">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">支持</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300">邮件 <a class="text-primary underline" href="mailto:support@bindvor.com">support@bindvor.com</a>，一个工作日内回复。</p>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pb-10 grid gap-6 md:grid-cols-3">
+    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 p-5">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">保修</h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">自交付起 12 个月，覆盖材料与工艺缺陷。</p>
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-500">不覆盖：跌落、进水、改装、电压不当、正常磨损。</p>
+    </div>
+    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 p-5">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">退货</h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">30 天内、包装完好未损坏可退；欧盟/英国适用 14 天法定撤回权。</p>
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-500">退款在收到退货后 5 个工作日内退回原支付方式。</p>
+    </div>
+    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 p-5">
+      <h2 class="text-lg font-semibold text-gray-900 dark:text-white">维修期间</h2>
+      <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">我们会解除故障设备的授权，并可发放临时网页授权（通常 30 天），让你继续使用。</p>
+      <p class="mt-2 text-xs text-gray-500 dark:text-gray-500">换新机附带新的设备码；重新激活不占用每年迁移次数。</p>
+    </div>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pb-12">
+    <h2 class="text-2xl font-bold text-gray-900 dark:text-white">换机流程</h2>
+    <ol class="mt-5 grid gap-4 md:grid-cols-4">
+      {[['1', '联系', '邮件提供授权码、订单号与照片/短视频。'], ['2', '确认', '我们核实问题并在一个工作日内确认保修。'], ['3', '解绑', '解除故障设备授权并寄出替换机。'], ['4', '重新激活', '用原授权码 + 新设备码激活。']].map(([n, t, d]) => (
+        <li class="rounded-xl border border-gray-200 dark:border-gray-800 p-5">
+          <span class="font-mono text-xs text-primary">{n}</span>
+          <h3 class="mt-1 font-semibold text-gray-900 dark:text-white">{t}</h3>
+          <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{d}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+    <div class="mt-8 divide-y divide-gray-200 dark:divide-gray-800">
+      {qa.map(([q, a]) => (
+        <details class="group py-4"><summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">{q}</summary><p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{a}</p></details>
+      ))}
+    </div>
+    <p class="mt-8 text-sm text-gray-500 dark:text-gray-400">激活：<a class="text-primary underline" href="https://app.bindvor.com/activate">app.bindvor.com/activate</a> · 学习中心：<a class="text-primary underline" href="https://app.bindvor.com">app.bindvor.com</a></p>
+  </section>
+</Layout>

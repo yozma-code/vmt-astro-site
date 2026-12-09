@@ -1,0 +1,32 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+const metadata = { title: 'Products — BINDVOR', ignoreTitleTemplate: true };
+const items = [
+  { name: 'BINDVOR Macropad', desc: '12 keys, two layers, one encoder — the AutoCAD training system. Available first.', href: '/products/macropad', price: '$119', status: 'Available soon', live: true },
+  { name: 'BINDVOR Mechanical', desc: 'A key layout for mechanical drafting (AutoCAD Mechanical / DWG). Same hardware, different layer map.', href: '/products/macropad', price: 'TBA', status: 'In development', live: false },
+  { name: 'BINDVOR SolidWorks', desc: 'A wider layout for sketch / feature / assembly workflows. Hardware variant under evaluation.', href: '/products/macropad', price: 'TBA', status: 'In development', live: false },
+  { name: 'BINDVOR SketchUp', desc: 'A compact layout for SketchUp modelling and scene work.', href: '/products/macropad', price: 'TBA', status: 'Planned', live: false },
+];
+---
+<Layout metadata={metadata}>
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-10">
+    <h1 class="text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">Products</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-2xl">One hardware platform, several drafting systems. Each product page has specs, FAQ and checkout.</p>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pb-16">
+    <div class="grid gap-5 md:grid-cols-2">
+      {items.map((p) => (
+        <a href={p.href} class={`group rounded-2xl border p-6 transition ${p.live ? 'border-primary/60 hover:border-primary' : 'border-gray-200 dark:border-gray-800 opacity-80'} bg-white dark:bg-gray-900`}>
+          <div class="flex items-center justify-between gap-3">
+            <span class={`text-xs font-semibold uppercase tracking-widest ${p.live ? 'text-primary' : 'text-gray-500'}`}>{p.live ? 'Available' : p.status}</span>
+            <span class="font-mono text-sm text-gray-500 dark:text-gray-400">{p.price}</span>
+          </div>
+          <h2 class="mt-3 text-xl font-semibold text-gray-900 dark:text-white">{p.name}</h2>
+          <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{p.desc}</p>
+          <span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-primary">View details →</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Layout>

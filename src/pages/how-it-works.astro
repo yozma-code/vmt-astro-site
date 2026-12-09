@@ -1,0 +1,67 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+const metadata = { title: 'How BINDVOR works — learn, practice, check, compare', ignoreTitleTemplate: true };
+const steps = [
+  {
+    n: '01', title: 'Learn', img: '/media/tour/learn.png',
+    lead: '10+ curated projects, 200+ tasks. Each project is split into stages, from setup to plot.',
+    points: ['Search by project, stage or command', 'See minutes, stage count and command coverage before you start', 'Progress is stored per course, not per video'],
+  },
+  {
+    n: '02', title: 'Practice', img: '/media/tour/stages.png',
+    lead: 'Every stage lists the commands it uses, so you know what to practice before you draw.',
+    points: ['Stages: Setup, Axis/Outline, Walls, Blocks, Hatch, Dimensions, Labels, Plot', 'Command counts per stage (e.g. 453 commands in Walls)', 'Open the reference sheet and draft in your own AutoCAD'],
+  },
+  {
+    n: '03', title: 'Watch the key, not just the cursor', img: '/media/tour/video.png',
+    lead: 'While a stage plays, the key grid on screen highlights the command being used — and the physical key lights up in sync.',
+    points: ['Current command shown on the canvas (e.g. OFFSET, KEY 2)', 'Both layers visible: drafting and modify', 'Pause, rewind, rewatch a single stage'],
+  },
+  {
+    n: '04', title: 'Check the drawing', img: '/media/tour/check.png',
+    lead: 'Save your DXF, upload it, and the checker compares it with the expert reference — differences marked, no score.',
+    points: ['Red rings mark missing, moved or wrong entities', 'A difference list tells you what to fix', 'Checks entity by entity at a 2 mm tolerance'],
+  },
+  {
+    n: '05', title: 'Compare any two drawings', img: '/media/tour/compare.png',
+    lead: 'Have a client drawing or your own standard? Upload both and see the differences — we point them out, we never edit your file.',
+    points: ['Reference = client drawing or your own standard', 'Your drawing is compared entity by entity', 'Results are relative to the reference you upload, not an industry standard'],
+  },
+];
+---
+<Layout metadata={metadata}>
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-8">
+    <span class="inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">Product tour</span>
+    <h1 class="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">One loop: learn, practice, check.</h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-3xl">BINDVOR is not a video library. Every stage ends with a drawing you can check against the expert reference — and a list of what to fix.</p>
+  </section>
+
+  {steps.map((s, i) => (
+    <section class={`border-t border-gray-200 dark:border-gray-800`}>
+      <div class={`max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14 grid gap-8 lg:grid-cols-2 lg:items-center ${i % 2 ? 'lg:[&>figure]:order-first' : ''}`}>
+        <div>
+          <span class="font-mono text-xs tracking-widest text-primary">{s.n}</span>
+          <h2 class="mt-2 text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">{s.title}</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">{s.lead}</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            {s.points.map((p) => <li>• {p}</li>)}
+          </ul>
+        </div>
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <img src={s.img} alt={s.title} class="w-full h-auto" loading={i === 0 ? 'eager' : 'lazy'} />
+        </figure>
+      </div>
+    </section>
+  ))}
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">See it on your own drawing</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300">Upload a sample DXF and read the difference list — no account needed.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/demo">Try the check</a>
+        <a class="bv-btn bv-btn-ghost px-6 py-3" href="/products/macropad">See the macropad</a>
+      </div>
+    </div>
+  </section>
+</Layout>

@@ -1,0 +1,239 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import Keymap from '~/components/Keymap.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const SHOP = 'https://shop.bindvor.com'; // 正式店铺域名（结账走 cart permalink）
+const VAR_STANDARD = '45634101575758';
+const qa: [string, string][] = [
+  ['Do I need AutoCAD?', 'Yes. BINDVOR trains AutoCAD drafting workflows; you need AutoCAD 2021 or newer on Windows.'],
+  ['Does it work without the keyboard?', 'The course and checker run in a browser. The keyboard adds the light-up hints and the hands-on layer.'],
+  ['Do I need to install anything?', 'No. Open the web app, activate with your license code, and start.'],
+  ['Is this a subscription?', 'No. One purchase includes the hardware and course access.'],
+  ['What if my keyboard breaks?', '12-month warranty. We replace it and move your license at no cost.'],
+  ['Can I use it for SolidWorks or SketchUp?', 'Not yet. BINDVOR is built for AutoCAD drafting today.'],
+];
+const faqSchema = {
+  '@context': 'https://schema.org', '@type': 'FAQPage',
+  mainEntity: qa.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })),
+};
+const productSchema = {
+  '@context': 'https://schema.org', '@type': 'Product', name: 'BINDVOR — CAD Training Macropad',
+  description: '12-key macropad with staged AutoCAD lessons and an automatic drawing checker.',
+  brand: { '@type': 'Brand', name: 'BINDVOR' }, sku: 'BINDVOR-MACROPAD',
+  offers: { '@type': 'AggregateOffer', priceCurrency: 'USD', lowPrice: '119', highPrice: '149', availability: 'https://schema.org/PreOrder' },
+};
+const metadata = { title: 'BINDVOR Macropad — keyboard, lessons, drawing checker', ignoreTitleTemplate: true };
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[productSchema, faqSchema]} />
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-10 text-sm text-gray-500 dark:text-gray-400">
+    <a class="hover:text-primary" href="/products">Products</a> <span class="mx-1">/</span> <span>Macropad</span>
+  </section>
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-6 pb-8 grid gap-8 lg:grid-cols-2 lg:items-center">
+    <div>
+      <span class="inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-primary">Hardware + course + checker</span>
+      <h1 class="mt-4 text-4xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">BINDVOR Macropad</h1>
+      <p class="mt-3 text-lg text-gray-600 dark:text-gray-300">12 mechanical keys, two layers, one rotary encoder — and the full course library behind them.</p>
+    </div>
+    <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+      <img src="/media/macropad-angle.jpg" alt="BINDVOR macropad, three-quarter view" class="w-full h-auto" loading="eager" />
+    </figure>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pb-10">
+    <div class="rounded-2xl border border-gray-200 dark:border-gray-800 bg-white dark:bg-gray-900 p-6 max-w-xl">
+      <span class="text-xs font-semibold uppercase tracking-widest text-gray-500">One edition</span>
+      <div class="mt-2 text-4xl font-bold text-gray-900 dark:text-white">$119 <span class="text-sm font-normal text-gray-500">one-time</span></div>
+      <ul class="mt-5 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+        <li>• 12-key macropad + encoder</li>
+        <li>• Full course library (200+ tasks)</li>
+        <li>• Automatic drawing checker</li>
+        <li>• 12-month warranty</li>
+      </ul>
+      <a class="bv-btn bv-btn-primary mt-6 px-5 py-3 text-center" href={`${SHOP}/cart/${VAR_STANDARD}:1`}>Buy — $119</a>
+    </div>
+    <p class="mt-4 text-sm text-gray-500 dark:text-gray-400">First batch is limited. Shipping worldwide with tracking; duties may apply on import.</p>
+  </section>
+
+
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Gallery</h2>
+      <div class="mt-6 grid gap-5 lg:grid-cols-[1.8fr_1fr]">
+        <div class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <img id="galleryMain" src="/media/macropad-angle.jpg" alt="BINDVOR macropad" class="w-full h-[380px] object-cover" loading="eager" />
+        </div>
+        <div class="grid grid-cols-4 lg:grid-cols-2 gap-3" id="galleryThumbs">
+          <button type="button" class="overflow-hidden rounded-xl border-2 border-primary" data-src="/media/macropad-angle.jpg"><img src="/media/macropad-angle.jpg" alt="" class="h-20 w-full object-cover" /></button>
+          <button type="button" class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-src="/media/macropad-glow.jpg"><img src="/media/macropad-glow.jpg" alt="" class="h-20 w-full object-cover" /></button>
+          <button type="button" class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-src="/media/macropad-poster.jpg"><img src="/media/macropad-poster.jpg" alt="" class="h-20 w-full object-cover" /></button>
+          <button type="button" class="overflow-hidden rounded-xl border border-gray-200 dark:border-gray-800" data-src="/media/macropad-glowing-poster.jpg"><img src="/media/macropad-glowing-poster.jpg" alt="" class="h-20 w-full object-cover" /></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">In use</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <img src="/media/macropad-glow.jpg" alt="BINDVOR macropad with RGB underglow" class="w-full h-auto" loading="lazy" />
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <video class="w-full h-auto bg-black" autoplay muted loop playsinline controls preload="metadata" poster="/media/macropad-poster.jpg">
+            <source src="/media/macropad-pressed.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
+          <video class="w-full h-auto bg-black" autoplay muted loop playsinline controls preload="metadata" poster="/media/macropad-glowing-poster.jpg">
+            <source src="/media/macropad-glowing.mp4" type="video/mp4" />
+          </video>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <Keymap />
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Design notes</h2>
+      <div class="mt-4 grid gap-6 md:grid-cols-3 text-sm text-gray-600 dark:text-gray-400">
+        <p><b class="text-gray-900 dark:text-white">Why 12 keys.</b> Real AutoCAD sessions are dominated by a dozen commands. Everything else fits a second layer, one encoder press away — fewer keys means fewer mis-presses.</p>
+        <p><b class="text-gray-900 dark:text-white">Why two layers.</b> Drafting and editing are different modes of thought. A physical switch keeps them apart; the encoder ring tells you which layer is live.</p>
+        <p><b class="text-gray-900 dark:text-white">Why the light matters.</b> The LED under the next key is the teaching channel: you see the command, your hand presses it. That is the whole loop.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <div class="grid gap-6 lg:grid-cols-[1.6fr_1fr] lg:items-center">
+        <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-black">
+          <video class="w-full h-auto" autoplay muted loop playsinline controls preload="metadata" poster="/media/macropad-glowing-poster.jpg">
+            <source src="/media/macropad-glowing.mp4" type="video/mp4" />
+          </video>
+        </figure>
+        <div>
+          <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Lighting</h2>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">Twelve keys, individually lit. The same LED under each key is what shows you the next command while a lesson plays.</p>
+          <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+            <li>• Single-key highlight for the next command</li>
+            <li>• Layer indication (L1 / L2) on the encoder ring</li>
+            <li>• Review result: green when consistent, amber when there are differences</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">What's in the box</h2>
+      <div class="mt-6 grid gap-4 md:grid-cols-3">
+        {[['Macropad', 'USB-C, plug-and-play, open firmware (VIA/Vial compatible).'], ['License card', 'Your code for the full course library and checker.'], ['Quick-reference', 'The 12 keys, both layers, printed.']].map(([t, d]) => (
+          <div class="rounded-xl border border-gray-200 dark:border-gray-800 p-5">
+            <h3 class="font-semibold text-gray-900 dark:text-white">{t}</h3>
+            <p class="mt-1 text-sm text-gray-600 dark:text-gray-400">{d}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14 grid gap-6 md:grid-cols-2">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Shipping &amp; returns</h2>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <li>• Ships worldwide with tracking. First batch ships from China.</li>
+          <li>• Delivery typically 7–15 business days; duties may apply on import.</li>
+          <li>• 30-day returns on undamaged hardware in original packaging.</li>
+          <li>• 12-month warranty; replacement units ship with a new device code.</li>
+        </ul>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">What you need</h2>
+        <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
+          <li>• AutoCAD 2021 or newer on Windows (the checker reads DXF).</li>
+          <li>• A USB-C port; no driver install.</li>
+          <li>• A browser for the lessons (Chrome, Edge, Safari, Firefox).</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">How it compares</h2>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left text-gray-500 dark:text-gray-400">
+              <th class="py-3 pr-4 font-medium"></th>
+              <th class="py-3 px-4 font-medium">Video course</th>
+              <th class="py-3 px-4 font-medium">Macropad alone</th>
+              <th class="py-3 px-4 font-semibold text-primary">BINDVOR</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-gray-200 dark:divide-gray-800 text-gray-700 dark:text-gray-300">
+            {[['Teaches the commands', 'Yes', 'No', 'Yes'], ['Hands-on shortcuts', 'No', 'Yes', 'Yes'], ['Checks your drawing', 'No', 'No', 'Yes'], ['Tells you what to fix', 'No', 'No', 'Yes'], ['Subscription', 'Often', 'No', 'No']].map(([label, a, b, c]) => (
+              <tr>
+                <td class="py-3 pr-4 font-medium text-gray-900 dark:text-white">{label}</td>
+                <td class="py-3 px-4">{a}</td>
+                <td class="py-3 px-4">{b}</td>
+                <td class="py-3 px-4 font-semibold">{c}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+      <div class="mt-6 divide-y divide-gray-200 dark:divide-gray-800">
+        {qa.map(([q, a]) => (
+          <details class="group py-4">
+            <summary class="cursor-pointer font-semibold text-gray-900 dark:text-white">{q}</summary>
+            <p class="mt-2 text-sm text-gray-600 dark:text-gray-400">{a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-14">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Not ready to buy?</h2>
+      <p class="mt-2 text-gray-600 dark:text-gray-300">Leave your email and we'll send three sample lessons and a launch discount.</p>
+      <form class="mt-6 flex flex-wrap gap-3 max-w-xl" method="post" action="https://shop.bindvor.com/contact#newsletter">
+        <input class="flex-1 min-w-[240px] rounded-lg border border-gray-300 dark:border-gray-700 bg-white dark:bg-gray-900 px-4 py-3 text-gray-900 dark:text-white" type="email" name="email" placeholder="you@studio.com" required />
+        <button class="bv-btn bv-btn-primary px-5 py-3" type="submit">Join the list</button>
+      </form>
+    </div>
+  </section>
+</Layout>
+
+<script>
+  const main = document.getElementById('galleryMain');
+  const thumbs = document.getElementById('galleryThumbs');
+  if (main && thumbs) {
+    thumbs.addEventListener('click', (e) => {
+      const btn = (e.target as HTMLElement).closest('button');
+      if (!btn) return;
+      const src = btn.getAttribute('data-src');
+      if (!src) return;
+      main.src = src;
+      thumbs.querySelectorAll('button').forEach((b) => {
+        b.classList.toggle('border-primary', b === btn);
+        b.classList.toggle('border-2', b === btn);
+        b.classList.toggle('border-gray-200', b !== btn);
+        b.classList.toggle('dark:border-gray-800', b !== btn);
+      });
+    });
+  }
+</script>
