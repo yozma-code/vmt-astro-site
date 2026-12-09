@@ -6,11 +6,13 @@ const steps = [
     n: '01', title: 'Learn', img: '/media/tour/learn.png',
     lead: '10+ curated projects, 200+ tasks. Each project is split into stages, from setup to plot.',
     points: ['Search by project, stage or command', 'See minutes, stage count and command coverage before you start', 'Progress is stored per course, not per video'],
+    more: { href: '/learn-cad-shortcuts', text: 'How the learning works' },
   },
   {
     n: '02', title: 'Practice', img: '/media/tour/stages.png',
     lead: 'Every stage lists the commands it uses, so you know what to practice before you draw.',
     points: ['Stages: Setup, Axis/Outline, Walls, Blocks, Hatch, Dimensions, Labels, Plot', 'Command counts per stage (e.g. 453 commands in Walls)', 'Open the reference sheet and draft in your own AutoCAD'],
+    more: { href: '/practice-cad-drawings', text: 'What a practice session needs' },
   },
   {
     n: '03', title: 'Watch the key, not just the cursor', img: '/media/tour/video.png',
@@ -21,11 +23,13 @@ const steps = [
     n: '04', title: 'Check the drawing', img: '/media/tour/check.png',
     lead: 'Save your DXF, upload it, and the checker compares it with the expert reference — differences marked, no score.',
     points: ['Red rings mark missing, moved or wrong entities', 'A difference list tells you what to fix', 'Checks entity by entity at a 2 mm tolerance'],
+    more: { href: '/check-cad-drawing', text: 'What the check catches' },
   },
   {
     n: '05', title: 'Compare any two drawings', img: '/media/tour/compare.png',
     lead: 'Have a client drawing or your own standard? Upload both and see the differences — we point them out, we never edit your file.',
     points: ['Reference = client drawing or your own standard', 'Your drawing is compared entity by entity', 'Results are relative to the reference you upload, not an industry standard'],
+    more: { href: '/compare-cad-drawings', text: 'Compare without opening CAD' },
   },
 ];
 ---
@@ -46,6 +50,11 @@ const steps = [
           <ul class="mt-4 space-y-2 text-sm text-gray-600 dark:text-gray-400">
             {s.points.map((p) => <li>• {p}</li>)}
           </ul>
+          {s.more && (
+            <p class="mt-4">
+              <a class="text-sm font-medium text-primary hover:underline" href={s.more.href}>{s.more.text} →</a>
+            </p>
+          )}
         </div>
         <figure class="rounded-2xl overflow-hidden border border-gray-200 dark:border-gray-800 bg-gray-100 dark:bg-gray-900">
           <img src={s.img} alt={s.title} class="w-full h-auto" loading={i === 0 ? 'eager' : 'lazy'} />

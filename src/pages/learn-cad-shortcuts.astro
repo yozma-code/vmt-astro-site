@@ -1,0 +1,170 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const metadata = {
+  title: 'Learn CAD shortcuts by pressing them — BINDVOR',
+  ignoreTitleTemplate: true,
+};
+
+const methods = [
+  { k: 'A printed shortcut sheet', v: 'Context-free. It lists commands by menu or alphabet, not by what you are drawing right now.' },
+  { k: 'A long video tutorial', v: 'Watched once, remembered little. There is no moment where your hand does the work.' },
+  { k: 'Searching the command every time', v: 'It works, but the pause is the cost, and the pause never goes away.' },
+  { k: 'One stage and one lit key', v: 'One command in one context, with the pad showing which key to press next.' },
+];
+
+const faq = [
+  {
+    q: 'Can I learn CAD shortcuts without memorising a list?',
+    a: 'Yes, and memorising is the slow path. Recall comes from pressing the key in context, not from reading it. Each stage pairs a short clip with the key that command is bound to, so the motion is repeated rather than the word.',
+  },
+  {
+    q: 'How long is each lesson?',
+    a: 'One stage covers one command in one context. The library holds 1,800+ stages across 200+ tasks, so a lesson fits between two pieces of work instead of requiring an afternoon.',
+  },
+  {
+    q: 'What order should I learn in?',
+    a: 'Frequency first. Every task records which commands it uses and at which step, which produces something a printed list cannot: the actual distribution of commands across real drawings. The ones that recur most come first.',
+  },
+  {
+    q: 'Do I need the pad to follow the lessons?',
+    a: 'Yes. The stage lights the key on the pad and shows the command on its OLED; the app carries the written steps and the key grid on screen. Without the device there is nothing to follow, which is why the software is not sold separately.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'BINDVOR learning',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  description:
+    'CAD command learning delivered as 1,800+ short stages, with the next key lit on a 12-key pad and the command shown on its OLED. Requires the pad; nothing is uploaded.',
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[appSchema, faqSchema]} />
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-10">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/">Home</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/how-it-works">How it works</a> <span class="mx-1">/</span>
+      <span>Learn</span>
+    </nav>
+    <p class="font-mono text-xs tracking-widest text-primary">LEARN</p>
+    <h1 class="mt-3 text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+      Learn the shortcut by pressing it, not by reading it.
+    </h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
+      Nobody forgets <em>Line</em> because they read the list wrong. They forget it because the list
+      has no context, no sequence and no feedback. Learning here is one command, one short stage, and
+      one key lit on the pad — repeated until the hand knows it.
+    </p>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Why shortcut lists stop working</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        A printed sheet is organised by the menu bar: alphabetically, or by ribbon tab. A drawing is
+        organised by the order you build it. Those two orders never match, so every lookup costs a
+        translation step — you know the command exists, you still have to find it under pressure.
+      </p>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left border-b border-gray-300 dark:border-gray-700">
+              <th class="py-3 pr-4 font-semibold text-gray-900 dark:text-white">Method</th>
+              <th class="py-3 font-semibold text-gray-900 dark:text-white">What it is missing</th>
+            </tr>
+          </thead>
+          <tbody>
+            {methods.map((m) => (
+              <tr class="border-b border-gray-100 dark:border-gray-800 align-top">
+                <td class="py-3 pr-4 font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap">{m.k}</td>
+                <td class="py-3 text-gray-600 dark:text-gray-300">{m.v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">One stage, one command</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          The library is cut into 1,800+ stages rather than organised into courses. Each stage covers
+          a single command in a single context: <em>Trim</em> on an over-extended line,
+          <em>Offset</em> on a wall run, <em>Dimension</em> on a detail that needs two. Short enough
+          to watch between two pieces of work, specific enough to repeat immediately in your own
+          drawing.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">The instruction sits where your hand is</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          While a stage plays, the key grid on screen highlights the command being used and the
+          physical key lights up in sync. The command name appears on the pad's OLED; the app carries
+          the written explanation. Nothing requires looking away to a second screen mid-command.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">What order to learn in</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        Frequency first. Every task in the library records which commands it exercises and at which
+        step, which produces something a printed list cannot: the actual distribution of commands
+        across real drawings. The ten that recur most come first — line, circle, trim, extend, offset,
+        move, copy, rotate, scale, mirror — because those are the ones a slow workflow pays for every
+        day.
+      </p>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        The projects are sequenced so that each one adds a small number of new commands to the set you
+        already use. You are never learning a list; you are extending a vocabulary you are actively
+        speaking.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+      <div class="mt-6 space-y-6 max-w-3xl">
+        {faq.map((f) => (
+          <div>
+            <h3 class="font-semibold text-gray-900 dark:text-white">{f.q}</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-300">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">See a stage before you commit</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300">Watch how the key lights up while a command plays, then try the check on a sample drawing.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/demo">Try the check</a>
+        <a class="bv-btn bv-btn-ghost px-6 py-3" href="/practice-cad-drawings">Then practise it</a>
+      </div>
+    </div>
+  </section>
+</Layout>

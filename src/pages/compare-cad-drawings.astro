@@ -1,0 +1,185 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const metadata = {
+  title: 'Compare two CAD drawings without opening CAD — BINDVOR',
+  ignoreTitleTemplate: true,
+};
+
+const routes = [
+  { k: 'DWG Compare (AutoCAD 2019+)', v: 'Entity-level diff with colour coding and a report. Needs the DWG and a seat that can open it.' },
+  { k: 'BricsCAD / DraftSight Compare', v: 'The same idea inside those applications. Requires both files in a format they open.' },
+  { k: 'Bluebeam Revu / Acrobat overlay', v: 'Page overlay and a change list. Requires both drawings exported to PDF; vector precision is lost.' },
+  { k: 'BINDVOR compare', v: 'Two DXF drawings, compared locally, with no CAD application open.' },
+];
+
+const faq = [
+  {
+    q: 'What format does the comparison read?',
+    a: 'DXF. DWG is a closed format that needs a licensed reader — which is exactly what makes a local check impossible without a CAD seat. DXF is published and every CAD application can export it. If you were handed a DWG, save-as DXF once and compare that.',
+  },
+  {
+    q: 'Does it replace DWG Compare?',
+    a: 'No, and it is not meant to. When you need an entity-level diff and a formal report from a DWG, DWG Compare is the right tool. This is the smaller check that runs on DXF before that, when the seat is elsewhere or the question is simply what changed.',
+  },
+  {
+    q: 'Are the drawings uploaded?',
+    a: 'No. Comparison runs on your machine. Both files are read from your disk and the result is written to your disk, so drawings under NDA never leave the building.',
+  },
+  {
+    q: 'Can I compare drawings that are not from your task library?',
+    a: 'Yes. Comparison is not limited to our corpus. Load your own finished DXF together with a reference or task drawing and it reports what differs between them.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'BINDVOR drawing comparison',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  description:
+    'Compare a finished DXF drawing against a reference or task drawing locally, without opening a CAD application. Reports what differs; nothing is uploaded.',
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[appSchema, faqSchema]} />
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-10">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/">Home</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/how-it-works">How it works</a> <span class="mx-1">/</span>
+      <span>Compare</span>
+    </nav>
+    <p class="font-mono text-xs tracking-widest text-primary">COMPARE</p>
+    <h1 class="mt-3 text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+      Compare two CAD drawings without opening CAD.
+    </h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
+      When the question is only “what changed between these two versions”, opening a CAD application
+      is the expensive way to answer it. Three routes exist and they fail on different kinds of
+      files. This page names them, so you can pick the one that fits the drawing you were actually
+      handed.
+    </p>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Three routes, and what each needs</h2>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left border-b border-gray-300 dark:border-gray-700">
+              <th class="py-3 pr-4 font-semibold text-gray-900 dark:text-white">Route</th>
+              <th class="py-3 pr-4 font-semibold text-gray-900 dark:text-white">What it needs</th>
+            </tr>
+          </thead>
+          <tbody>
+            {routes.map((r) => (
+              <tr class="border-b border-gray-100 dark:border-gray-800 align-top">
+                <td class="py-3 pr-4 font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap">{r.k}</td>
+                <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">{r.v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+        Every route above answers the same question at a different cost.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Where the software routes stop</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          A geometry-level diff needs geometry, and geometry needs the original file. That breaks in
+          three common situations: the other version arrived as a PDF or a scan; the licence that can
+          open the DWG sits at someone else's desk; or the check is due now and the person who owns
+          the file is not in the room.
+        </p>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          A PDF overlay handles the first case but gives up precision — export flattens what the
+          drawing actually contained. Neither route answers the question that usually precedes it:
+          not “what changed”, but “is what is there now correct”.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Why DXF, and not DWG</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          DWG is a closed format. Reading it requires a licensed reader — in practice, a CAD seat —
+          which defeats the point of a check that runs beside your CAD instead of inside it. DXF is
+          published: every CAD application exports it, and it can be parsed on your machine with
+          nothing installed.
+        </p>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          The trade is explicit. DWG-only workflows that need an entity-level report should use DWG
+          Compare. If you can save-as DXF — one command in any CAD application — the comparison runs
+          in seconds on the pad, on any machine in the studio, without occupying a licence slot.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">What the local comparison does</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        You give it two drawings: the one you just finished and a reference or task drawing. It
+        reports what differs between them and lights the key for the next item, so the check is a
+        sequence of decisions rather than a wall of findings. Nothing is uploaded.
+      </p>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        This is the step between practice and production. Task drawings come from our corpus; real
+        ones do not. A revision a client sent back, a copy a colleague edited, an as-built against
+        the design — those are compared the same way.
+      </p>
+      <div class="mt-6 rounded-xl border border-gray-200 dark:border-gray-800 bg-gray-50 dark:bg-gray-900 p-5 max-w-3xl">
+        <p class="text-sm text-gray-700 dark:text-gray-300">
+          <strong>Why this route is rare:</strong> in December 2026 we ran 1,057 category-level
+          questions through two AI engines, including twelve phrased as “how to compare two CAD
+          drawings”. Every answer that named a tool named software. Not one suggested the check could
+          happen outside the CAD application.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+      <div class="mt-6 space-y-6 max-w-3xl">
+        {faq.map((f) => (
+          <div>
+            <h3 class="font-semibold text-gray-900 dark:text-white">{f.q}</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-300">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">Compare one of your own revisions</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300">Load a sample DXF against its reference and read the difference list.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/demo">Try it on a drawing</a>
+        <a class="bv-btn bv-btn-ghost px-6 py-3" href="/products/macropad">See the macropad</a>
+      </div>
+    </div>
+  </section>
+</Layout>

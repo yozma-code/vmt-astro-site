@@ -1,0 +1,171 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const metadata = {
+  title: 'Practise CAD commands on real drawings — BINDVOR',
+  ignoreTitleTemplate: true,
+};
+
+const setup = [
+  { k: 'Your CAD application', v: 'The one you already work in — no second tool to learn' },
+  { k: 'Your full-size keyboard', v: 'Typing and numeric entry stay where you expect them' },
+  { k: 'The 12-key pad', v: 'The commands that repeat, bound to keys with light guidance' },
+  { k: 'Task drawings from us', v: '10+ curated projects, 200+ tasks, each with a demo and command map' },
+  { k: 'Check points', v: '1,700+ rules applied when you finish the drawing' },
+];
+
+const faq = [
+  {
+    q: 'What do I practise on?',
+    a: 'Task drawings from the library: 10+ curated projects broken into 200+ tasks across 1,800+ stages. Each task records which commands it uses and at which step, so you know what it will demand before you start.',
+  },
+  {
+    q: 'Do I use my own CAD software?',
+    a: 'Yes. Practice happens in the application you already work in, with your own full-size keyboard and the pad beside it. The habits you build are the ones that transfer to your desk, not habits in someone else\u0027s sandbox.',
+  },
+  {
+    q: 'How do I know I got it right?',
+    a: 'Save the finished drawing as DXF and run the check. It compares against the expert reference and lists what differs — a missing dimension, an unmatched layer, a line weight outside the standard. No score, just the differences.',
+  },
+  {
+    q: 'Is the library limited to one discipline?',
+    a: 'The tasks cover drafting work broadly — plans, details, dimensioning, layer hygiene. The check points are convention-based, so they apply to the drawing rather than to one industry.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'BINDVOR practice',
+  applicationCategory: 'EducationalApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  description:
+    'Practise CAD commands on 200+ real task drawings using your own CAD application and keyboard, with a 12-key pad beside them. Finished drawings are checked locally against 1,700+ check points.',
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[appSchema, faqSchema]} />
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-10">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/">Home</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/how-it-works">How it works</a> <span class="mx-1">/</span>
+      <span>Practice</span>
+    </nav>
+    <p class="font-mono text-xs tracking-widest text-primary">PRACTICE</p>
+    <h1 class="mt-3 text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+      Practise on finished drawings, not on tutorials.
+    </h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
+      Understanding a command and being able to reach for it under deadline are two different skills,
+      and only one of them is built by watching. Practice here means drawing a complete task in your
+      own CAD, with the pad beside your keyboard, and having the result checked when you finish.
+    </p>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Watching is not practising</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          A tutorial puts you in the passenger seat: the commands are chosen for you, in an order that
+          suits the recording, on a drawing that was built to be recorded. A real drawing is
+          different. It has a title block someone else owns, layers you did not choose, and a
+          deadline that makes you reach for the fastest path rather than the correct one. That is the
+          condition worth practising in.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Your tools, with one addition</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          Nothing about the workflow changes except the input device. You keep your CAD application
+          and your full-size keyboard; the pad takes the twelve commands you reach for constantly so
+          they no longer require a menu, a ribbon hunt, or moving your hand off the home position.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">What a practice session looks like</h2>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left border-b border-gray-300 dark:border-gray-700">
+              <th class="py-3 pr-4 font-semibold text-gray-900 dark:text-white">Element</th>
+              <th class="py-3 font-semibold text-gray-900 dark:text-white">Yours or ours</th>
+            </tr>
+          </thead>
+          <tbody>
+            {setup.map((s) => (
+              <tr class="border-b border-gray-100 dark:border-gray-800 align-top">
+                <td class="py-3 pr-4 font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap">{s.k}</td>
+                <td class="py-3 text-gray-600 dark:text-gray-300">{s.v}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Each task carries its own command map</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        Every task in the library records which commands it exercises and at which step. That map has
+        two uses: before you start, it tells you what the drawing will demand of you; after you
+        finish, it explains why your route differed from the reference route. It is the difference
+        between practising and practising blindly.
+      </p>
+      <h2 class="mt-10 text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">The end state is a checked drawing</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        A session ends when the drawing is done and checked, not when a video finishes. Save it as
+        DXF, run the check, read the difference list, then fix it in CAD. Practice, check, correct —
+        that loop is the product; the videos are only how it starts.
+      </p>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        Task drawings come from our library; real ones do not. Once the loop is familiar, the same
+        comparison runs on your own work — a revision a client returned, an as-built against the
+        design. The library stops being the point and becomes the warm-up.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+      <div class="mt-6 space-y-6 max-w-3xl">
+        {faq.map((f) => (
+          <div>
+            <h3 class="font-semibold text-gray-900 dark:text-white">{f.q}</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-300">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">Try one task end to end</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300">Draw a sample task in your own CAD, then upload the DXF and read the result.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/demo">Try the check</a>
+        <a class="bv-btn bv-btn-ghost px-6 py-3" href="/how-it-works">See the full loop</a>
+      </div>
+    </div>
+  </section>
+</Layout>

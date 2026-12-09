@@ -1,0 +1,171 @@
+---
+import Layout from '~/layouts/PageLayout.astro';
+import StructuredData from '~/components/common/StructuredData.astro';
+
+const metadata = {
+  title: 'Check a CAD drawing before you send it — BINDVOR',
+  ignoreTitleTemplate: true,
+};
+
+const dimensions = [
+  { k: 'Dimensions', v: 'Missing, duplicated or inconsistent dimension strings', stage: 'Pre-release' },
+  { k: 'Layers', v: 'Objects on the wrong layer, stray layers, naming mismatch', stage: 'Draft complete' },
+  { k: 'Line weights', v: 'Widths outside the drafting standard you selected', stage: 'Draft complete' },
+  { k: 'Title block', v: 'Incomplete fields, revision table gaps', stage: 'Pre-release' },
+  { k: 'Command sequence', v: 'Whether the task was reached by the conventional path', stage: 'After practice' },
+];
+
+const faq = [
+  {
+    q: 'Does it give my drawing a score?',
+    a: 'No. It reports what differs from the reference — missing dimensions, wrong layers, line weights outside the standard — and marks where. A score moves attention to the number; a list of differences moves attention to the fix.',
+  },
+  {
+    q: 'What is the drawing compared against?',
+    a: 'An expert reference drawing from the task library, using 1,700+ check points plus a CAD ISO drafting summary. The check points are per task, so the review knows what that particular drawing was supposed to contain.',
+  },
+  {
+    q: 'Is this the same as professional drawing-check software?',
+    a: 'It overlaps but is narrower and local. This is the pass that runs beside your CAD before a drawing is issued. A formal compliance review with markup workflows and documentation still belongs with a dedicated tool.',
+  },
+  {
+    q: 'Which file format does it read?',
+    a: 'DXF. It is the published format every CAD application can export, which is what lets the check run without a CAD licence. DWG files need a save-as to DXF first — one command.',
+  },
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const appSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'BINDVOR drawing check',
+  applicationCategory: 'DesignApplication',
+  operatingSystem: 'Windows, macOS, Linux',
+  description:
+    'Local review of a finished DXF drawing against 1,700+ check points and a CAD ISO drafting summary. Reports differences instead of a score; drawings are never uploaded.',
+};
+---
+<Layout metadata={metadata}>
+  <StructuredData slot="head" schema={[appSchema, faqSchema]} />
+
+  <section class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 pt-14 pb-10">
+    <nav class="mb-6 text-xs text-gray-500 dark:text-gray-400">
+      <a class="hover:text-primary" href="/">Home</a> <span class="mx-1">/</span>
+      <a class="hover:text-primary" href="/how-it-works">How it works</a> <span class="mx-1">/</span>
+      <span>Check</span>
+    </nav>
+    <p class="font-mono text-xs tracking-widest text-primary">CHECK</p>
+    <h1 class="mt-3 text-3xl md:text-5xl font-bold tracking-tight text-gray-900 dark:text-white">
+      Check the drawing before it leaves your desk.
+    </h1>
+    <p class="mt-4 text-lg text-gray-600 dark:text-gray-300 max-w-3xl">
+      Most drawing errors are found by someone else: a colleague glancing at the plot, or the client
+      after the file has already gone out. This step moves that check earlier and makes it
+      mechanical — a fixed rule set against an expert reference, run on your own machine, with the
+      finding lit on the pad.
+    </p>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">What gets checked</h2>
+      <div class="mt-6 overflow-x-auto">
+        <table class="w-full text-sm border-collapse">
+          <thead>
+            <tr class="text-left border-b border-gray-300 dark:border-gray-700">
+              <th class="py-3 pr-4 font-semibold text-gray-900 dark:text-white">Dimension</th>
+              <th class="py-3 pr-4 font-semibold text-gray-900 dark:text-white">What it catches</th>
+              <th class="py-3 font-semibold text-gray-900 dark:text-white whitespace-nowrap">Best stage</th>
+            </tr>
+          </thead>
+          <tbody>
+            {dimensions.map((d) => (
+              <tr class="border-b border-gray-100 dark:border-gray-800 align-top">
+                <td class="py-3 pr-4 font-medium text-gray-900 dark:text-gray-100 whitespace-nowrap">{d.k}</td>
+                <td class="py-3 pr-4 text-gray-600 dark:text-gray-300">{d.v}</td>
+                <td class="py-3 text-gray-500 dark:text-gray-400 whitespace-nowrap">{d.stage}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+      <p class="mt-4 text-xs text-gray-500 dark:text-gray-400">
+        1,700+ check points across the task library, plus the CAD ISO drafting summary behind the
+        line-weight and annotation rules.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12 grid gap-8 lg:grid-cols-2">
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Differences, not a score</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          The output is a list of what differs and where. There is no percentage, no grade, no badge.
+          The reason is behavioural rather than philosophical: a score invites you to chase the
+          score, while a list of differences invites you to fix the drawing. The only thing the pad
+          tells you is which item to look at next.
+        </p>
+      </div>
+      <div>
+        <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Why it runs locally</h2>
+        <p class="mt-3 text-gray-600 dark:text-gray-300">
+          The drawings that most need checking are the ones that cannot be uploaded — unreleased
+          products, client geometry under NDA, the revision nobody outside the studio is allowed to
+          see. A cloud checker asks you to send exactly those files to a server. This one reads them
+          on your disk and writes the result on your disk.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">Where it sits relative to other tools</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        A professional drawing-review suite is broader: markup workflows, multi-discipline
+        coordination, formal documentation. This is the smaller, faster pass that happens beside your
+        CAD, on the drawing you just finished, before any of that is needed. When a project requires
+        a documented compliance review, it still goes to the dedicated tool.
+      </p>
+      <p class="mt-3 text-gray-600 dark:text-gray-300 max-w-3xl">
+        It also does not edit. Corrections happen in the CAD application where they belong; the pad
+        only tells you what to correct.
+      </p>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-12">
+      <h2 class="text-2xl md:text-3xl font-bold text-gray-900 dark:text-white">FAQ</h2>
+      <div class="mt-6 space-y-6 max-w-3xl">
+        {faq.map((f) => (
+          <div>
+            <h3 class="font-semibold text-gray-900 dark:text-white">{f.q}</h3>
+            <p class="mt-2 text-gray-600 dark:text-gray-300">{f.a}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="border-t border-gray-200 dark:border-gray-800">
+    <div class="max-w-5xl mx-auto px-6 sm:px-8 lg:px-12 py-16 text-center">
+      <h2 class="text-2xl md:text-4xl font-bold tracking-tight text-gray-900 dark:text-white">Run the check on a drawing you finished</h2>
+      <p class="mt-3 text-gray-600 dark:text-gray-300">Upload a sample DXF and read the difference list — no account needed.</p>
+      <div class="mt-6 flex flex-wrap justify-center gap-3">
+        <a class="bv-btn bv-btn-primary px-6 py-3" href="/demo">Try the check</a>
+        <a class="bv-btn bv-btn-ghost px-6 py-3" href="/compare-cad-drawings">Compare two versions</a>
+      </div>
+    </div>
+  </section>
+</Layout>

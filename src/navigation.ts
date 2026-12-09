@@ -3,7 +3,16 @@ import { getPermalink } from './utils/permalinks';
 export const headerData = {
   links: [
     { text: 'Demo', href: getPermalink('/demo') },
-    { text: 'Tour', href: getPermalink('/how-it-works') },
+    {
+      text: 'Tour',
+      links: [
+        { text: 'Overview', href: getPermalink('/how-it-works') },
+        { text: 'Learn shortcuts', href: getPermalink('/learn-cad-shortcuts') },
+        { text: 'Practice on real drawings', href: getPermalink('/practice-cad-drawings') },
+        { text: 'Check a drawing', href: getPermalink('/check-cad-drawing') },
+        { text: 'Compare two drawings', href: getPermalink('/compare-cad-drawings') },
+      ],
+    },
     {
       text: 'Products',
       links: [
@@ -31,7 +40,11 @@ export const footerData = {
       links: [
         { text: 'Guides', href: getPermalink('/learn') },
         { text: 'Demo', href: getPermalink('/demo') },
-    { text: 'Tour', href: getPermalink('/how-it-works') },
+        { text: 'Tour', href: getPermalink('/how-it-works') },
+        { text: 'Learn shortcuts', href: getPermalink('/learn-cad-shortcuts') },
+        { text: 'Practice', href: getPermalink('/practice-cad-drawings') },
+        { text: 'Check a drawing', href: getPermalink('/check-cad-drawing') },
+        { text: 'Compare drawings', href: getPermalink('/compare-cad-drawings') },
         { text: 'Activate', href: 'https://app.bindvor.com/activate' },
       ],
     },
