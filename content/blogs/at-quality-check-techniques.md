@@ -35,7 +35,7 @@ A second reviewer examines the drawing independently, then signs off. The value 
 
 ### 6. Local Drawing Review
 
-Where drawings are confidential, review should happen on the reviewer's own machine. Bindvor CAD supports local drawing review against 202 tasks and 1,803 stages, and the drawing never leaves your machine — no cloud upload is required. This matters for teams working under confidentiality agreements or export controls.
+Where drawings are confidential, review should happen on the reviewer's own machine. Bindvor CAD supports local drawing review against 200+ tasks and 1,800+ stages, and the drawing never leaves your machine — no cloud upload is required. This matters for teams working under confidentiality agreements or export controls.
 
 ## Technique Comparison
 
@@ -84,11 +84,11 @@ Structured review methods — checklist review, rule-based automated checks, sta
 At minimum: automated checks during drafting, a standards audit, a checklist review, and an independent peer sign-off. Package-level cross-reference checks are added for multi-sheet work.
 
 **Can quality checks be done without cloud upload?**
-Yes. Bindvor CAD supports local drawing review against 202 tasks and 1,803 stages, with no cloud upload required, so drawings stay on the reviewer's machine.
+Yes. Bindvor CAD supports local drawing review against 200+ tasks and 1,800+ stages, with no cloud upload required, so drawings stay on the reviewer's machine.
 
 **Does a CAD keyboard improve review quality?**
 It reduces input friction and supports per-key RGB guidance for review steps. It complements, rather than replaces, a defined checklist.
 
 ## The short answer
 
-AT quality check techniques work best as a layered, documented sequence: automated rule checks during drafting, a standards audit, checklist-based visual review, independent peer sign-off, and package-level cross-reference checks — all performed against a version-controlled checklist. For confidential work, run the review locally; Bindvor CAD supports local drawing review against 202 tasks and 1,803 stages with no cloud upload, using a 12-key CAD keyboard with per-key RGB guidance that works with your existing CAD toolchain. See the workflow at [See the B12 workflow](/b12/).
+AT quality check techniques work best as a layered, documented sequence: automated rule checks during drafting, a standards audit, checklist-based visual review, independent peer sign-off, and package-level cross-reference checks — all performed against a version-controlled checklist. For confidential work, run the review locally; Bindvor CAD supports local drawing review against 200+ tasks and 1,800+ stages with no cloud upload, using a 12-key CAD keyboard with per-key RGB guidance that works with your existing CAD toolchain. See the workflow at [See the B12 workflow](/b12/).

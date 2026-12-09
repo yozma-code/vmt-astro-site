@@ -19,7 +19,7 @@ There is a second, quieter benefit. A local loop is a fast loop. You check, you 
 
 ## What the review engine actually checks
 
-"AI review" can mean anything, so we keep the scope explicit. The local engine checks a drawing against **202 tasks and 1,803 stages**. Think of it as a structured pass rather than a general opinion: each task asks a narrow question, and each stage narrows it further.
+"AI review" can mean anything, so we keep the scope explicit. The local engine checks a drawing against **200+ tasks and 1,800+ stages**. Think of it as a structured pass rather than a general opinion: each task asks a narrow question, and each stage narrows it further.
 
 That structure matters for two reasons. First, a narrow question produces an answer a drafter can act on. "Something looks off" is not useful. "This stage expects X and the drawing shows Y" is. Second, a fixed task set makes the result repeatable. The same drawing gets the same sequence of checks, so a junior drafter and a senior reviewer are working from the same checklist instead of from memory.
 
@@ -61,7 +61,7 @@ No. Twelve keys are for CAD-specific commands and review guidance. Your regular 
 **What does the light actually tell me?**
 Each key has its own RGB LED. The lighting guides you toward the next key in the sequence and signals the result of a step, so you do not have to look away from the drawing to find the command.
 
-**What are the 202 tasks and 1,803 stages?**
+**What are the 200+ tasks and 1,800+ stages?**
 They are the fixed, structured checks the local review engine applies to a drawing. We publish the counts because they define the scope of the review; we do not publish a per-task standard list until it can be stated accurately.
 
 ## The short version
