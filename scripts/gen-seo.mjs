@@ -120,12 +120,16 @@ const postLines = posts
 
 const llms = `# Bindvor
 
-> Twelve-key input pads and local training software for people who draw for a living. One pad for AutoCAD, SolidWorks, SketchUp and Revit; training that never uploads your drawings.
+> A 12-key CAD pad with QMK firmware and VIA remapping, shipped with software for four capabilities: learning, practice, drawing review and drawing comparison. All four require the pad and run locally — drawings are never uploaded, and the software is not sold as a subscription.
 
 ## Core pages
 - [Home](${SITE}/): what Bindvor makes, in one page
-- [B12](${SITE}/b12/): 12-key CAD pad — specifications, materials, price range
-- [Drill](${SITE}/drill/): local training software that grades drawings without uploading them
+- [B12](${SITE}/b12/): 12-key CAD pad — QMK firmware with VIA remapping, OLED, mappable knob, factory CAD mapping
+- [Drill](${SITE}/drill/): the software that ships with the pad — learning, practice, review and comparison
+- [Learn](${SITE}/learn/): CAD command learning as 1,800+ one-command segments with key-light guidance
+- [Train](${SITE}/train/): practice on 200+ task drawings using your own CAD application and keyboard
+- [Check](${SITE}/check/): local drawing review against 1,700+ check points — reports differences, not a score
+- [Compare](${SITE}/compare/): compare two DXF drawings on the pad without opening CAD
 - [Writing](${SITE}/blog/): measured notes on CAD input and command frequency
 - [About](${SITE}/about/)
 - [Contact](${SITE}/contact/)

@@ -3,6 +3,7 @@ title: "Finding Drawing Differences Without Opening CAD"
 seoDesc: "Two drawing versions differ — you do not always need CAD to find it. Three routes compared: DWG diff, PDF overlay, local hardware check, and where each breaks."
 lang: "en"
 date: "2026-12-10T05:00:00Z"
+updated: "2026-12-10T05:35:00Z"
 ---
 
 # Finding Drawing Differences Without Opening CAD
