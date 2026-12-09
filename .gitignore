@@ -25,3 +25,6 @@ pnpm-debug.log*
 
 # 旧品牌内容归档（VMT 测试稿，不进仓库）
 _archive/
+
+# drafts: 未定稿，不进版本库（发布时移到 content/blogs/）
+content/drafts/
