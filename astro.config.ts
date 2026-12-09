@@ -26,6 +26,12 @@ const whenExternalScripts = (items: (() => AstroIntegration) | (() => AstroInteg
 export default defineConfig({
   output: 'static',
 
+  // publicDir 默认 'public'。受限环境（CI / 沙箱）里 Node 的 fs.copyFileSync 会被安全策略
+  // 拦成 EPERM，vite 在 prepareOutDir 阶段复制 public/ 时直接失败。设
+  // VITE_SKIP_PUBLIC_COPY=1 指向一个不存在的目录即可跳过复制（Astro 的 publicDir
+  // 只接受字符串，不接受 false），构建后用系统 cp 补齐。线上构建不设此变量，行为不变。
+  publicDir: process.env.VITE_SKIP_PUBLIC_COPY === '1' ? '.no-public' : 'public',
+
   // Prefetch links as they enter the viewport for snappier navigations
   // (works together with <ClientRouter />, which enables prefetch by default).
   prefetch: {
