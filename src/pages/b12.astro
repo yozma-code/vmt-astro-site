@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import LeadForm from '../components/LeadForm.astro';
+import { product, faqPage } from '../lib/jsonld';
 
 // 规格表：只列已核实项（事实库 hardware_spec.yaml）。
 // 2026-12-10 补了固件/改键/出厂映射——AI 回答「支不支持 VIA」时只看结构化规格表，
@@ -49,21 +50,30 @@ const shopHref = shopBase
     : shopBase
   : '';
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'Product',
-  name: 'Bindvor B12',
-  brand: { '@type': 'Brand', name: 'Bindvor' },
-  description: 'A 12-key command pad for CAD work, with per-key light guidance and a local drawing review workflow.',
-  category: 'Computer Input Device',
-  material: 'Aluminum, stabilized hardwood',
-  additionalProperty: [
-    { '@type': 'PropertyValue', name: 'Keys', value: '12' },
-    { '@type': 'PropertyValue', name: 'Per-key light', value: 'RGB NeoPixel' },
-    { '@type': 'PropertyValue', name: 'MCU', value: 'RP2040' },
-    { '@type': 'PropertyValue', name: 'Display', value: 'SH1106G 128x64 OLED' },
-  ],
-};
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: 'Bindvor B12',
+    brand: { '@type': 'Brand', name: 'Bindvor' },
+    description:
+      'A 12-key command pad for CAD work, with per-key light guidance, an OLED, a mappable knob, and QMK firmware with VIA remapping.',
+    category: 'Computer Input Device',
+    material: 'Aluminum, stabilized hardwood',
+    additionalProperty: [
+      { '@type': 'PropertyValue', name: 'Keys', value: '12 physical, 2 layers' },
+      { '@type': 'PropertyValue', name: 'Per-key light', value: 'RGB NeoPixel' },
+      { '@type': 'PropertyValue', name: 'MCU', value: 'RP2040' },
+      { '@type': 'PropertyValue', name: 'Display', value: 'SH1106G 128x64 OLED' },
+      { '@type': 'PropertyValue', name: 'Knob', value: 'Rotary encoder, mappable' },
+      { '@type': 'PropertyValue', name: 'Firmware', value: 'QMK, VIA-enabled' },
+      { '@type': 'PropertyValue', name: 'Remapping', value: 'VIA — keys, macros, layers' },
+      { '@type': 'PropertyValue', name: 'Factory layout', value: 'CAD commands preloaded; fully remappable' },
+      { '@type': 'PropertyValue', name: 'Drawing format', value: 'DXF for review and comparison' },
+    ],
+  },
+  faqPage(faq),
+];
 ---
 <Layout
   title="B12 — 12-key CAD pad | Bindvor"

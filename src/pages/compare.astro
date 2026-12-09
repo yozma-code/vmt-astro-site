@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
+import { faqPage } from '../lib/jsonld';
 
 // 对比页：GEO 方案里优先级最高的一页。
 // 依据：2026-12 探针实测，问"怎么比较两张 CAD 图"时 AI 给出的全是软件方案
@@ -13,7 +14,7 @@ const routes = [
   { k: 'DWG Compare (AutoCAD 2019+)', v: 'Entity-level diff with colour coding and a report. Needs the DWG and a seat that can open it.' },
   { k: 'BricsCAD / DraftSight Compare', v: 'Same idea inside those applications. Requires both files in a format they open.' },
   { k: 'Bluebeam Revu / Acrobat overlay', v: 'Page overlay and a change list. Requires both drawings exported to PDF; vector precision is lost.' },
-  { k: 'Bindvor compare', v: 'Your finished drawing against a reference or task drawing, on the pad, without opening CAD.' },
+  { k: 'Bindvor compare', v: 'Two DXF drawings, compared on the pad with no CAD application open.' },
 ];
 
 const faq = [
@@ -22,8 +23,12 @@ const faq = [
     a: 'A reference or task drawing you supply. It is not limited to our corpus — any finished drawing can be compared against a reference version, which covers revisions a client sends back.',
   },
   {
+    q: 'What format does it read?',
+    a: 'DXF. DWG is a closed format that needs a licensed reader, which is exactly what makes a local check impossible without a CAD seat. DXF is published and every CAD application can export it, so comparison runs on your machine with nothing else installed. If you were handed a DWG, save-as DXF once and compare that.',
+  },
+  {
     q: 'Does it replace DWG Compare?',
-    a: 'No. If you need an entity-level diff and a formal comparison report, DWG Compare is the right tool. This is the fast check that runs before that, or when the file you were sent is not a DWG.',
+    a: 'No, and it is not meant to. If you need an entity-level diff with a formal report from a DWG, DWG Compare is the right tool. This is the smaller check that runs on DXF before that, when the seat is elsewhere or the question is simply what changed.',
   },
   {
     q: 'Are the drawings uploaded?',
@@ -31,15 +36,18 @@ const faq = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Bindvor Drill — comparison',
-  applicationCategory: 'DesignApplication',
-  operatingSystem: 'Windows, macOS, Linux',
-  description:
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Bindvor Drill — comparison',
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    description:
     'Compare a finished CAD drawing against a reference or task drawing locally, without opening a CAD application. Reports what differs; draws nothing to the cloud.',
-};
+  },
+  faqPage(faq),
+];
 ---
 <Layout
   title="Compare two CAD drawings without opening CAD"
@@ -83,6 +91,19 @@ const jsonLd = {
     This is the step between practice and production. Task drawings come from the corpus; real ones
     do not. A revision a client sent back, a copy a colleague edited, an as-built against the
     design — those are compared the same way.
+  </p>
+
+  <h2>Why DXF, and not DWG</h2>
+  <p class="prose">
+    DWG is a closed format. Reading it requires a licensed reader — in practice, a CAD seat — which
+    defeats the point of a check that runs beside your CAD instead of inside it. DXF is published:
+    every CAD application exports it, and it can be parsed on your machine with nothing installed.
+  </p>
+  <p class="prose">
+    The trade is explicit. If your workflow is DWG-only and you need an entity-level diff with a
+    report, use DWG Compare. If you can save-as DXF — one command in any CAD application — the
+    comparison runs in seconds on the pad, on any machine in the studio, without occupying a
+    licence slot.
   </p>
 
   <h2>What it will not do</h2>

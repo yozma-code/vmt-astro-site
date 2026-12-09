@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
+import { faqPage } from '../lib/jsonld';
 
 // 2026-12-10 重写：软件从"独立判卷工具"改为"配合硬件的四项能力"。
 // 两处与旧稿直接冲突的地方已改正：
@@ -26,7 +27,8 @@ const specs = [
   { k: 'Practise setup', v: 'Your own CAD application and keyboard, plus the pad' },
   { k: 'Review basis', v: '1,700+ check points + CAD ISO drafting summary' },
   { k: 'Review output', v: 'What differs from the reference — no score, no grade' },
-  { k: 'Compare input', v: 'Any finished drawing against a reference or task drawing' },
+  { k: 'Drawing format', v: 'DXF (DWG must be saved as DXF first — one command in any CAD app)' },
+  { k: 'Compare input', v: 'Two DXF drawings: yours plus a reference or task drawing' },
   { k: 'Processing', v: 'Local — drawings are never uploaded' },
   { k: 'Network', v: 'Not required for checking or comparing' },
 ];
@@ -46,19 +48,22 @@ const faq = [
   },
   {
     q: 'Can I compare drawings that are not in your task library?',
-    a: 'Yes. Comparison is not limited to the corpus: upload your own finished drawing and a reference or task drawing, and it reports what differs between the two.',
+    a: 'Yes. Comparison is not limited to the corpus: load your own finished DXF together with a reference or task drawing, and it reports what differs. DWG files need a save-as to DXF first.',
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Bindvor Drill',
-  applicationCategory: 'DesignApplication',
-  operatingSystem: 'Windows, macOS, Linux',
-  description:
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Bindvor Drill',
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    description:
     'Learning, practice, drawing review and drawing comparison for CAD work. Runs locally and requires the Bindvor B12 12-key pad; drawings are never uploaded.',
-};
+  },
+  faqPage(faq),
+];
 ---
 <Layout
   title="Drill — learn, practise, check and compare CAD drawings"
@@ -72,6 +77,14 @@ const jsonLd = {
     Four capabilities, one device. Learn a command and watch the next key light up. Practise it on
     real drawings with your own CAD application. Check the result before it leaves your desk. Then
     compare it against a reference when the client asks what changed. Everything runs locally.
+  </p>
+
+  <p class="prose">
+    Jump to a capability:
+    <a href="/learn/">learning</a> ·
+    <a href="/train/">practice</a> ·
+    <a href="/check/">review</a> ·
+    <a href="/compare/">comparison</a>.
   </p>
 
   <h2>Why the pad is part of the software</h2>
@@ -116,7 +129,7 @@ const jsonLd = {
 
   <h2>Compare — real work, outside the corpus</h2>
   <p class="prose">
-    Comparison is not limited to training tasks. Upload your own finished drawing together with a
+    Comparison is not limited to training tasks. Load your own finished DXF together with a
     reference or task drawing and the pad reports what differs between them — the bridge from
     practice to production, for the revision a client sent back or the copy a colleague edited.
   </p>

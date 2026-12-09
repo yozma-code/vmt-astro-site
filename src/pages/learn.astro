@@ -1,0 +1,125 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SpecTable from '../components/SpecTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+// 学习页。依据：2026-12 探针实测，问"怎么学 CAD 快捷键"时 AI 的回答全是方法论
+// （记住高频命令、在真实图纸里练、自定义键位），没有任何产品可推荐——这个位置是空的。
+
+const routes = [
+  { k: 'A printed shortcut sheet', v: 'Context-free. It lists commands by menu or alphabet, not by what you are drawing right now.' },
+  { k: 'A long video tutorial', v: 'Watched once, remembered little. There is no moment where your hand does the work.' },
+  { k: 'Searching the command every time', v: 'It works, but the pause is the cost, and the pause never goes away.' },
+  { k: 'One segment, one lit key', v: 'One command in one context, with the pad showing which key to press next.' },
+];
+
+const faq = [
+  {
+    q: 'Can I learn CAD shortcuts without memorising a list?',
+    a: 'Yes, and memorising is the slow path. Recall comes from pressing the key in context, not from reading it. The pad pairs a one-command video segment with the key that command is bound to, so the motion is repeated rather than the word.',
+  },
+  {
+    q: 'How long is each lesson?',
+    a: 'One segment covers one command in one context. The library is split into 1,800+ segments rather than long tutorials, so a lesson fits between two tasks instead of requiring an afternoon.',
+  },
+  {
+    q: 'What order should I learn in?',
+    a: 'Frequency first: line, circle, trim, extend, offset, move, copy, rotate, scale, mirror. Every task in the corpus records which commands it exercises and at which step, so the order is taken from how drawings are actually made, not from the menu bar.',
+  },
+  {
+    q: 'Do I need the pad to follow the lessons?',
+    a: 'Yes. The lesson lights the key on the pad and shows the command parameters on its OLED; the companion app carries the written steps. Without the device there is nothing to follow, which is why the software is not sold separately.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Bindvor Drill — learning',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    description:
+      'CAD command learning delivered as 1,800+ one-command video segments, with the next key lit on a 12-key pad and the command shown on an OLED. Requires the pad; nothing is uploaded.',
+  },
+  faqLd,
+];
+---
+<Layout
+  title="Learn CAD shortcuts by pressing them, not reading them"
+  description="Shortcut lists fail because recall comes from pressing a key in context, not from reading it. One command per segment, with the next key lit on the pad and the command on the OLED."
+  type="product"
+  jsonLd={jsonLd}
+>
+  <p class="eyebrow">Bindvor Drill · learning</p>
+  <h1>Learn the shortcut by pressing it, not by reading it.</h1>
+  <p class="lede">
+    Nobody forgets <em>Line</em> because they read the list wrong. They forget it because the list
+    has no context, no sequence and no feedback. Learning here is one command, one video segment,
+    and one key lit on the pad — repeated until the hand knows it.
+  </p>
+
+  <h2>Why shortcut lists stop working</h2>
+  <p class="prose">
+    A printed sheet is organised by the menu bar: alphabetically, or by ribbon tab. A drawing is
+    organised by the order you build it. Those two orders never match, so every lookup costs a
+    translation step — you know the command exists, you still have to find it under pressure.
+  </p>
+  <p class="prose">
+    Long tutorials fail differently. They are efficient to produce and inefficient to absorb: you
+    watch a competent person use twelve commands, remember three, and never repeat the motions that
+    actually transfer a skill.
+  </p>
+
+  <SpecTable rows={routes} caption="Four ways to learn a shortcut, and what each one is missing." />
+
+  <h2>One command per segment</h2>
+  <p class="prose">
+    The library is cut into 1,800+ segments rather than organised into courses. Each segment covers
+    a single command in a single context: <em>Trim</em> on an over-extended line, <em>Offset</em> on
+    a wall run, <em>Dimension</em> on a detail that needs two. Short enough to watch between two
+    tasks, specific enough to repeat immediately in your own drawing.
+  </p>
+
+  <h2>Three places the guidance appears at once</h2>
+  <p class="prose">
+    While a segment plays, the pad lights the key that command is bound to, the OLED shows the
+    command name and its parameters, and the companion app carries the written explanation. The
+    point is that the instruction sits where your hand already is, not on a second screen you have
+    to look away to read.
+  </p>
+
+  <h2>What order to learn in</h2>
+  <p class="prose">
+    Frequency first. Every task in the corpus records which commands it exercises and at which step,
+    which produces something a printed list cannot: the actual distribution of commands across real
+    drawings. The ten that recur most come first — line, circle, trim, extend, offset, move, copy,
+    rotate, scale, mirror — because those are the ones a slow workflow pays for every day.
+  </p>
+
+  <h2>What you need</h2>
+  <p class="prose">
+    The pad. The lessons light its keys and write to its OLED, so the software alone has nothing to
+    teach with — it is the second half of the device, not an app with a companion accessory.
+  </p>
+
+  <FAQ items={faq} />
+
+  <CTA
+    title="Start with the ten commands that recur most"
+    body="The learning module ships with the pad. If you want to see the segment format before buying, ask for a sample of one task and its command map."
+    primary={{ href: '/contact/', label: 'Ask for a sample segment' }}
+    secondary={{ href: '/train/', label: 'Then practise it' }}
+  />
+</Layout>

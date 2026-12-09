@@ -42,7 +42,7 @@ That is a useful signal for buyers and a clear gap for the category: the "compar
 | DWG Compare (AutoCAD 2019+) | Original DWG + a full CAD seat | Entity-level diff, colour-coded, report | The other version is PDF or a scan; the seat is not at your desk |
 | BricsCAD / DraftSight Compare | Both files in a supported CAD format | Diff view inside that application | Formats differ, or nobody has the tool installed |
 | Bluebeam Revu / Acrobat overlay | Both drawings exported to PDF | Page overlay, list of changed areas | Export flattens precision; PDF-only, no geometry |
-| Local pad check | The drawing set you would send out | Per-rule verdict plus what differs from your reference | It is not an editor — corrections still happen in CAD |
+| Local pad check | Two DXF files — yours plus a reference | Per-rule verdict plus what differs from your reference | It is not an editor; DWG must be saved as DXF first |
 
 The first three columns share an assumption: the check happens on a workstation, in an application, by someone with the file open. The last row does not.
 
@@ -54,6 +54,8 @@ Bindvor CAD is a 12-key pad with a local checker. Two capabilities do the work:
 - **Reference comparison.** You supply a reference drawing and the current one; the pad reports what differs between them.
 
 The verdict comes back on the keys themselves: one key lights to point at the next thing to fix, rather than returning a wall of findings. Nothing is uploaded — the check runs locally, which matters when the drawing is under NDA and when the client's PDF cannot leave the building.
+
+The local route reads DXF rather than DWG: DWG needs a licensed reader, which is the very thing a check beside your CAD is trying to avoid. Saving a DWG as DXF is one command in any CAD application.
 
 What it does not do is edit. It is a check before you send, not a replacement for the CAD application where you fix the issue. The two are sequential, not competitive: catch it on the pad, correct it in CAD, diff it in DWG Compare if the client asks what changed.
 

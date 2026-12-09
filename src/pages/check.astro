@@ -3,6 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import SpecTable from '../components/SpecTable.astro';
 import FAQ from '../components/FAQ.astro';
 import CTA from '../components/CTA.astro';
+import { faqPage } from '../lib/jsonld';
 
 // 审图页。与我们已有 59.6% 品牌提及率对应的强项场景（Bluebeam 出现时我们仅缺席 9.5%）。
 // 差异化必须写清楚：找差距、不打分、纯本地、1700+ 检查点。
@@ -34,15 +35,18 @@ const faq = [
   },
 ];
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'SoftwareApplication',
-  name: 'Bindvor Drill — review',
-  applicationCategory: 'DesignApplication',
-  operatingSystem: 'Windows, macOS, Linux',
-  description:
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Bindvor Drill — review',
+    applicationCategory: 'DesignApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    description:
     'Local review of a finished CAD drawing against 1,700+ check points and a CAD ISO drafting summary. Reports differences instead of a score; drawings are never uploaded.',
-};
+  },
+  faqPage(faq),
+];
 ---
 <Layout
   title="Check a CAD drawing before you send it"
@@ -75,7 +79,8 @@ const jsonLd = {
     The drawings that most need checking are the ones that cannot be uploaded — unreleased products,
     client geometry under NDA, the revision nobody outside the studio is allowed to see. Any
     cloud-based checker asks you to send exactly those files to a server. This one reads them on
-    your disk and writes the result on your disk.
+    your disk and writes the result on your disk. It reads DXF — the published format every CAD
+    application can export — which is precisely what lets the check run without a CAD licence.
   </p>
 
   <h2>The check points, concretely</h2>

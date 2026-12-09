@@ -1,0 +1,117 @@
+---
+import Layout from '../layouts/Layout.astro';
+import SpecTable from '../components/SpecTable.astro';
+import FAQ from '../components/FAQ.astro';
+import CTA from '../components/CTA.astro';
+
+// 训练页。与 /drill/ 的分工：drill 是四能力总览，这一页只回答"怎么练"。
+// 关键点：训练用用户自己的 CAD 与大键盘，我们提供图纸、视频与命令分布数据。
+
+const setup = [
+  { k: 'Your CAD application', v: 'The one you actually work in — no second tool to learn' },
+  { k: 'Your full-size keyboard', v: 'Typing and numeric entry stay where you expect them' },
+  { k: 'The pad, beside it', v: 'The commands that repeat, bound to 12 keys with light guidance' },
+  { k: 'Task drawings from us', v: '200+ tasks, each with its demo video and command map' },
+  { k: 'Check points', v: '1,700+ rules attached to the corpus, applied when you finish' },
+];
+
+const faq = [
+  {
+    q: 'What do I practise on?',
+    a: 'Drawings from the task corpus — 200+ of them, each with a demo and a command map showing which commands it exercises at which step. They are complete drawings, not exercises made to fit a single tool.',
+  },
+  {
+    q: 'Do I use my own CAD software?',
+    a: 'Yes. Practising happens in the application you already work in, with your own full-size keyboard and the pad beside it for repeated commands. The point is to build habits that transfer to your desk, not to habits in a training sandbox.',
+  },
+  {
+    q: 'How do I know I got it right?',
+    a: 'Run the review module on the finished drawing. It compares against the corpus reference and lists what differs — a missing dimension, an unmatched layer, a line weight outside the standard. It reports differences rather than a score.',
+  },
+  {
+    q: 'Is the corpus limited to one discipline?',
+    a: 'The tasks cover drafting work broadly — plans, details, dimensioning, layer hygiene. The check points are convention-based, so they apply to the drawing rather than to one industry.',
+  },
+];
+
+const faqLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faq.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+};
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'SoftwareApplication',
+    name: 'Bindvor Drill — practice',
+    applicationCategory: 'EducationalApplication',
+    operatingSystem: 'Windows, macOS, Linux',
+    description:
+      'Practice CAD commands on 200+ real task drawings using your own CAD application and keyboard, with a 12-key pad beside them. Finished drawings can be reviewed against 1,700+ check points locally.',
+  },
+  faqLd,
+];
+---
+<Layout
+  title="Practise CAD commands on real drawings, not tutorials"
+  description="Watching a command is not practising it. Draw 200+ real task drawings in your own CAD, with the pad beside your keyboard and 1,700+ check points waiting at the end."
+  type="product"
+  jsonLd={jsonLd}
+>
+  <p class="eyebrow">Bindvor Drill · practice</p>
+  <h1>Practise on finished drawings, not on tutorials.</h1>
+  <p class="lede">
+    Understanding a command and being able to reach for it under deadline are two different skills,
+    and only one of them is built by watching. Practice here means drawing a complete task in your
+    own CAD, with the pad beside your keyboard, and having the result checked when you finish.
+  </p>
+
+  <h2>Watching is not practising</h2>
+  <p class="prose">
+    A tutorial puts you in the passenger seat: the commands are chosen for you, in an order that
+    suits the recording, on a drawing that was built to be recorded. A real drawing is different.
+    It has a title block someone else owns, layers you did not choose, and a deadline that makes you
+    reach for the fastest path rather than the correct one. That is the condition worth practising
+    in.
+  </p>
+
+  <h2>Your tools, with one addition</h2>
+  <SpecTable rows={setup} caption="Practice runs in your environment; the corpus supplies the drawings and the standard." />
+
+  <h2>Each task carries its own command map</h2>
+  <p class="prose">
+    Every task in the corpus records which commands it exercises and at which step. That map has two
+    uses: before you start, it tells you what the drawing will demand of you; after you finish, it
+    explains why your route differed from the reference route. It is the difference between
+    practising and practising blindly.
+  </p>
+
+  <h2>The end state is a checked drawing</h2>
+  <p class="prose">
+    A practice session ends when the drawing is done and reviewed, not when the video finishes. The
+    review module compares your DXF against the corpus reference using 1,700+ check points and the
+    CAD ISO drafting summary, and lists what differs. Then you fix it in CAD, which is where fixing
+    belongs.
+  </p>
+
+  <h2>From practice to production</h2>
+  <p class="prose">
+    Task drawings come from the corpus; real ones do not. Once the loop is familiar, the same
+    comparison runs on your own work — a revision a client returned, an as-built against the design,
+    a copy a colleague edited. The practice corpus stops being the point and becomes the warm-up.
+  </p>
+
+  <FAQ items={faq} />
+
+  <CTA
+    title="Try one task end to end"
+    body="Pick a task, draw it in your own CAD, and send the DXF. We will return the review output so you can see what the check points actually catch."
+    primary={{ href: '/contact/', label: 'Request a task and review' }}
+    secondary={{ href: '/check/', label: 'See how review works' }}
+  />
+</Layout>
