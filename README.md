@@ -1,3 +1,40 @@
+# BINDVOR 站点（`serve` 段）
+
+Astro 站点，基于 AstroWind。**push `main` 即由 Cloudflare Pages 项目 `bindvor` 构建上线。**
+这是线上唯一源——旧 `bindvor-web` / `bindvor-web-v2` 已归档到 `AICAD_DataHub/_archive/`。
+
+## 日常操作
+
+| 任务 | 做法 |
+|---|---|
+| 写文章 | `content-src/blogs/*.md` 新建 → `npm run build:articles` |
+| 本地构建 | `VITE_SKIP_PUBLIC_COPY=1 PATH=/usr/bin:$PATH npm run build`（沙箱必须带这两个变量） |
+| 上线 | `git push origin main` |
+| 验证 | 等 60–90 秒，先看 `wrangler pages deployment list` 是否 Active，再访问 |
+
+> ⚠️ 部署刚完成时可能返回假 404（内容正确、状态码 404）。用 `/index.html` 对照判断是否路由层问题。
+> 2026-12-10 曾据此误判为部署失败，多做了一次无用部署。
+
+## 目录要点
+
+```
+content-src/blogs/          文章源（markdown，GEO 审核通过）
+scripts/build-articles.mjs  文章源 → src/content/articles.generated.ts
+src/pages/                  四能力页（learn-cast/check/compare）、products、learn/[slug]
+src/styles/                 全局样式（自制工具类 flex/间距/text-*；注意本项目没有 Tailwind）
+```
+
+## 约束
+
+- **不要在别的仓库改这个站点**：线上源只有本仓 `main`。
+- 内容生产（生成/质检/发布）在 `AICAD_DataHub`（Gitea），不在本仓。
+- 链路五段与命名规范见 `~/genesis-motion/PIPELINE.md`。
+
+---
+
+<details>
+<summary>以下为上游模板 README（AstroWind），仅作技术参考</summary>
+
 # 🚀 AstroWind
 
 <picture>
@@ -315,3 +352,5 @@ Initially created by [**Arthelokyo**](https://arthelokyo.com) and maintained by 
 ## License
 
 **AstroWind** is licensed under the MIT license — see the [LICENSE](./LICENSE.md) file for details.
+
+</details>
