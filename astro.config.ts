@@ -55,7 +55,18 @@ export default defineConfig({
   ],
 
   integrations: [
-    sitemap(),
+    sitemap({
+      // 只提交「有独立价值」的页面。2026-12-10：原先 248 个 URL 里 221 个是
+      // 自动生成的 /learn/case-xxx（模板化薄内容），Google 因此只抓了首页、
+      // 其余一律「unknown」。新站一次性抛出两百个雷同页 = 内容农场特征，
+      // 会压低整站抓取预算。这些页仍可在站内访问，但不再塞进 sitemap。
+      filter: (page) => {
+        if (page.includes('/learn/case-')) return false; // 自动生成案例页
+        if (page.includes('/404')) return false; // 错误页不该提交
+        if (page.includes('/activate')) return false; // 激活码页，无检索价值
+        return true;
+      },
+    }),
     mdx(),
     icon({
       // Local SVG icons (used as <Icon name="file-name" />) live next to the other assets.
